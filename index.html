@@ -119,6 +119,8 @@ select,textarea{font:inherit;color:inherit}
 .btn svg{width:14px;height:14px;flex:none;opacity:.8}
 .btn.icon{padding:6px 8px}
 .btn.ghost{background:transparent;border-color:var(--line-strong)}
+.btn:disabled{opacity:.42;cursor:default;transform:none}
+.btn:disabled:hover{background:inherit;border-color:var(--line-strong)}
 
 /* ---------- 레이아웃 ---------- */
 main{max-width:1560px;margin:0 auto;padding:18px 20px 48px}
@@ -2096,6 +2098,8 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .pt-type button.on{background:var(--accent-soft);color:var(--accent-deep)}
 .pt-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}
 .pt-check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.pt-move{display:flex;gap:6px;min-width:0}
+.pt-move .btn{flex:1;justify-content:center;padding:7px 8px;min-height:34px;font-size:12px;font-weight:800}
 /* 확인 창은 다른 창(바·마커 편집 등) 위에 뜨도록 한 겹 더 올린다 */
 #askDlg{z-index:95}
 @media (max-width:720px){
@@ -2775,7 +2779,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 
         <p class="pt-note">
           <b id="ptSum">항목 0개</b>
-          <span class="tip">빈 칸을 누르면 그 항목·날짜로 <b>바/마커</b>가 열리고, 바를 누르면 고치거나 지울 수 있어요. 항목 이름을 누르면 이름 바꾸기·자식 항목 추가·삭제. 좁은 화면은 표를 좌우로 밀어 31일(12월)까지 봐요.</span>
+          <span class="tip">빈 칸을 누르면 그 항목·날짜로 <b>바/마커</b>가 열리고, 바를 누르면 고치거나 지울 수 있어요. 항목 이름을 누르면 이름 바꾸기·<b>순서 바꾸기(▲▼)</b>·자식 항목 추가·삭제. 좁은 화면은 표를 좌우로 밀어 31일(12월)까지 봐요.</span>
         </p>
       </section>
     </div>
@@ -2921,6 +2925,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
     <div class="dlg-body entry-form">
       <label class="f"><span>이름</span><input id="ptRowName" maxlength="40" placeholder="예: 카카오톡" aria-label="항목 이름"></label>
       <label class="f"><span>위치</span><select id="ptRowParent" aria-label="상위 항목"></select></label>
+      <div class="f" id="ptRowMoveRow" hidden><span>순서</span><span class="pt-move"><button type="button" class="btn ghost" id="ptRowUp" aria-label="위로 이동">▲ 위로</button><button type="button" class="btn ghost" id="ptRowDown" aria-label="아래로 이동">▼ 아래로</button></span></div>
       <p class="cfine" id="ptRowFine">상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요.</p>
       <div class="row">
         <button class="btn ghost" id="ptRowChild" hidden>＋ 자식 항목</button>
@@ -3073,6 +3078,9 @@ var PT_DEF_ROWS = [
 ];
 var PT_LANE_H = 22, PT_BAR_H = 17;   /* 한 줄 높이 · 바 높이(px) */
 var KEY = "bgs.workroom.planner.v1";
+/* 한 번 덧붙이기 표시 — 저장된 값에 이미 들어 있으면 다시 깔지 않는다(스크립트 맨 앞에서 선언해야
+   아래 ptNorm 이 처음 불릴 때 켜 둔 값이 나중에 덮이지 않는다) */
+var ptCertPatched=false, ptEmoPatched=false;
 var BAK = "bgs.workroom.planner.v1.bak";
 var SLOTS = 144; // 10분 × 24시간
 
@@ -8360,6 +8368,116 @@ function ptColorOf(id){
 }
 function ptRowId(v){ return String(v==null?"":v).replace(/[^a-zA-Z0-9_-]/g,"").slice(0,24); }
 
+/* 2027 멀티미디어콘텐츠제작전문가 2·3회차 접수·필기 일정.
+   기본 진행표(ptSeed)와 이미 플래너를 쓰던 기기(ptCertPatch)가 같은 id 로 붙이도록 한 곳에 모아 둔다.
+   연간(월 단위)은 공부 기간 1~8월 살구 바 위에 회차 마커로, 월간(일 단위)은 실제 접수·시험 기간 바로 얹는다. */
+function ptCertSchedule(map, push){
+  function it(scope, period, s, e, color, label, dot){
+    push({id:"pi_cert_"+scope+"_"+String(period).replace("-","")+"_"+s+"_"+e,
+          scope:scope, period:String(period), row:map.cert, start:s, end:e,
+          color:color, label:label||"", dot:dot?1:0});
+  }
+  /* 연간 2027 — 회차별 마커 */
+  it("y","2027", 4, 4,"apricot","2회 접수",0);
+  it("y","2027", 5, 5,"apricot","2회 필기",0);
+  it("y","2027", 7, 7,"apricot","3회 접수",0);
+  it("y","2027", 8, 8,"apricot","3회 필기",0);
+  /* 월간 2027 — 접수·시험 기간 바 */
+  it("m","2027-04",12,15,"apricot","2회 접수",1);
+  it("m","2027-05", 7,26,"apricot","2회 필기",1);
+  it("m","2027-07",20,23,"apricot","3회 접수",1);
+  it("m","2027-08",13,31,"apricot","3회 필기",1);
+}
+
+/* 콘텐츠 탭의 '제안일'을 프로젝트 탭으로 옮긴 이모티콘 플랫폼별 제안일.
+   콘텐츠 탭 플랫폼 색을 그대로 따르고(카카오 노랑 · OGQ 연두 · LINE 하늘 · 크라우드픽 라벤더),
+   월간은 제안일 하루하루를 마커로, 연간은 제안이 몰린 달을 기간 바로 보여 준다. */
+function ptEmoticonSubmitSchedule(map, push){
+  function it(k, scope, period, s, e, color, label, dot){
+    push({id:"pi_"+k+"_"+scope+"_"+String(period).replace("-","")+"_"+s+"_"+e,
+          scope:scope, period:String(period), row:map[k], start:s, end:e,
+          color:color, label:label||"", dot:dot?1:0});
+  }
+  /* 카카오톡 */
+  it("kakao","m","2026-03",19,19,"yellow","일상",0);
+  it("kakao","m","2026-03",26,26,"yellow","다이어트",0);
+  it("kakao","m","2026-04", 2, 2,"yellow","오오리",0);
+  it("kakao","m","2026-04",11,11,"yellow","브로콜리·해저2",0);
+  it("kakao","m","2026-04",16,16,"yellow","일상2·당근",0);
+  it("kakao","m","2026-04",25,25,"yellow","브로콜리(수)",0);
+  it("kakao","m","2026-04",27,27,"yellow","오오리(수)",0);
+  it("kakao","m","2026-04",29,29,"yellow","고봉밥",0);
+  it("kakao","m","2026-04",30,30,"yellow","일상2(수)",0);
+  it("kakao","m","2026-07",14,14,"yellow","날씨요정",0);
+  it("kakao","y","2026", 3, 3,"yellow","제안",0);
+  it("kakao","y","2026", 4, 4,"yellow","제안",0);
+  it("kakao","y","2026", 7, 7,"yellow","제안",0);
+  /* 네이버 OGQ */
+  it("ogq","m","2026-04",15,15,"green","하다2종",0);
+  it("ogq","m","2026-04",27,27,"green","일상",0);
+  it("ogq","m","2026-05", 8, 8,"green","리본3종",0);
+  it("ogq","m","2026-06",23,23,"green","클로버",0);
+  it("ogq","m","2026-06",24,24,"green","토마토",0);
+  it("ogq","m","2026-08",11,11,"green","블로구",0);
+  it("ogq","m","2026-08",13,13,"green","다이어트",0);
+  it("ogq","m","2026-09",16,16,"green","공룡2종",0);
+  it("ogq","m","2026-09",19,19,"green","날씨·병원",0);
+  it("ogq","m","2026-10",14,14,"green","다이어트2종",0);
+  it("ogq","y","2026", 4, 6,"green","제안",0);
+  it("ogq","y","2026", 8,10,"green","제안",0);
+  /* LINE */
+  it("line","m","2026-04",25,25,"sky","일상",0);
+  it("line","m","2026-05", 9, 9,"sky","한·일",0);
+  it("line","m","2026-05",10,10,"sky","이모지",0);
+  it("line","y","2026", 4, 5,"sky","제안",0);
+  /* 크라우드픽 */
+  it("crowd","m","2026-06",25,25,"lav","한반도2종",0);
+  it("crowd","m","2026-07",10,10,"lav","백지도4종",0);
+  it("crowd","m","2026-07",25,25,"lav","제주",0);
+  it("crowd","m","2026-08",12,12,"lav","대한B 2종",0);
+  it("crowd","m","2026-11",29,29,"lav","손그림11종",0);
+  it("crowd","y","2026", 6, 8,"lav","제안",0);
+}
+
+/* 이미 기본 진행표가 깔린 기기에는 자격증 2·3회차 일정을 한 번만 덧붙인다.
+   certScheduleSeeded 가 true 가 되면 다시 붙이지 않으므로, 사용자가 지운 항목이 되살아나지 않는다. */
+function ptCertPatch(tl){
+  if(!tl || tl.certScheduleSeeded){ return tl; }
+  var hasRow=false, i;
+  for(i=0;i<tl.rows.length;i++){ if(tl.rows[i].id==="p_cert"){ hasRow=true; break; } }
+  if(hasRow){
+    var seen={};
+    for(i=0;i<tl.items.length;i++) seen[tl.items[i].id]=1;
+    ptCertSchedule({cert:"p_cert"}, function(x){
+      if(seen[x.id]) return;
+      seen[x.id]=1; tl.items.push(x);
+    });
+  }
+  tl.certScheduleSeeded=true;
+  ptCertPatched=true;
+  return tl;
+}
+
+/* 이모티콘 플랫폼별 제안일 — 콘텐츠 탭 날짜를 프로젝트 탭에 한 번만 덧붙인다.
+   emoticonSubmitSeeded 가 true 가 되면 다시 붙이지 않으므로, 사용자가 지운 마커가 되살아나지 않는다. */
+function ptEmoticonSubmitPatch(tl){
+  if(!tl || tl.emoticonSubmitSeeded) return tl;
+  var map={}, seen={}, i, id;
+  /* 목록은 짧은 키(kakao·ogq·line·crowd)를 쓰므로 실제 항목 id(p_kakao…)로 바꿔 둔다 */
+  for(i=0;i<tl.rows.length;i++){
+    id=String(tl.rows[i].id||"");
+    if(id.indexOf("p_")===0 && id.length>2) map[id.slice(2)]=id;
+  }
+  for(i=0;i<tl.items.length;i++) seen[tl.items[i].id]=1;
+  ptEmoticonSubmitSchedule(map, function(x){
+    if(!x.row || seen[x.id]) return;
+    seen[x.id]=1; tl.items.push(x);
+  });
+  tl.emoticonSubmitSeeded=true;
+  ptEmoPatched=true;
+  return tl;
+}
+
 /* 처음 열 때 한 번만 깔리는 기본 진행표 — 2026-11은 손으로 그린 진행표 그대로, 12월은 이어지는 일정 */
 function ptSeed(){
   var map={}, rows=[];
@@ -8405,6 +8523,10 @@ function ptSeed(){
   it("capafe","y","2027",5,5,"pink","신청",0);
   it("capafe","y","2027",7,7,"pink","참가",0);
   it("cert", "y","2027",1,8,"apricot","",0);
+  /* 자격증 2·3회차 접수·필기 — 아래 ptCertSchedule 목록 그대로 */
+  ptCertSchedule(map, function(x){ items.push(x); });
+  /* 이모티콘 플랫폼별 제안일 — 아래 ptEmoticonSubmitSchedule 목록 그대로 */
+  ptEmoticonSubmitSchedule(map, function(x){ items.push(x); });
   return {rows:rows, items:items};
 }
 
@@ -8440,6 +8562,9 @@ function ptNorm(o){
   var out={rows:[], items:[], view:{scope:"m", period:ptNowPeriod()}, seeded:false};
   var src=(o && typeof o==="object") ? o : null;
   if(src && src.seeded) out.seeded=true;
+  /* 한 번 덧붙이기 표시는 그대로 이어받아야, 사용자가 지운 항목이 다음에 다시 깔리지 않는다 */
+  if(src && src.certScheduleSeeded) out.certScheduleSeeded=true;
+  if(src && src.emoticonSubmitSeeded) out.emoticonSubmitSeeded=true;
   var byId={};
   function clean(v,max){ return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max); }
   if(src && Array.isArray(src.rows)){
@@ -8494,6 +8619,10 @@ function ptNorm(o){
     var sd=ptSeed();
     out.rows=sd.rows; out.items=sd.items; out.seeded=true;
   }
+  /* 예전에 플래너를 열어 기본 진행표가 이미 깔린 기기에도 자격증 2·3회차 일정을 한 번만 채워 넣는다 */
+  ptCertPatch(out);
+  /* 이모티콘 플랫폼별 제안일도 한 번만 */
+  ptEmoticonSubmitPatch(out);
   return out;
 }
 
@@ -8530,6 +8659,79 @@ function ptOrderedRows(){
     ptChildRows(r.id).forEach(function(c){ out.push(c); });
   });
   return out;
+}
+/* ---------- 항목 순서 바꾸기 ----------
+   화면 순서는 rows 배열 순서를 그대로 따른다(상위 항목 → 바로 뒤에 그 자식들).
+   그래서 순서를 바꿀 때는 먼저 배열을 화면 순서로 정리한 뒤 자리를 바꾼다. */
+function ptRowOrderNormalize(){
+  var src=(S.projectTimeline&&S.projectTimeline.rows)||[], out=[];
+  src.forEach(function(t){
+    if(t.parent) return;
+    out.push(t);
+    src.forEach(function(c){ if(c.parent===t.id) out.push(c); });   /* 바로 뒤에 그 자식들 */
+  });
+  src.forEach(function(r){ if(out.indexOf(r)<0) out.push(r); });     /* 어긋난 행은 뒤에 붙인다 */
+  if(S.projectTimeline) S.projectTimeline.rows=out;
+  return out;
+}
+function ptRowInfo(id){
+  var row=ptRowById(id);
+  if(!row) return null;
+  var list = row.parent ? ptChildRows(row.parent) : ptTopRows();
+  for(var i=0;i<list.length;i++) if(list[i].id===row.id)
+    return {row:row, child:!!row.parent, idx:i, count:list.length};
+  return {row:row, child:!!row.parent, idx:-1, count:list.length};
+}
+function ptCanMoveRow(id, dir){
+  var info=ptRowInfo(id);
+  if(!info || info.idx<0) return false;
+  return dir<0 ? info.idx>0 : info.idx<info.count-1;
+}
+/* 상위 항목은 자식들과 한 덩어리로, 자식은 같은 상위 항목 안에서 위아래로 옮긴다.
+   저장·다시 그리기는 부르는 쪽에서 맡는다 — 대화상자를 닫지 않고 여러 번 눌러도 되도록. */
+function ptMoveRow(id, dir){
+  var rows=ptRowOrderNormalize();
+  var info=ptRowInfo(id);
+  if(!info || info.idx<0 || !ptCanMoveRow(id, dir)) return false;
+  if(info.child){
+    var sibs=ptChildRows(info.row.parent), other=sibs[info.idx+(dir<0?-1:1)];
+    var ia=rows.indexOf(info.row), ib=rows.indexOf(other);
+    if(ia<0||ib<0) return false;
+    rows[ia]=other; rows[ib]=info.row;
+  }else{
+    var byId={}; rows.forEach(function(r){ byId[r.id]=r; });
+    var blocks=ptTopRows().map(function(t){
+      var ids=[t.id];
+      ptChildRows(t.id).forEach(function(c){ ids.push(c.id); });
+      return ids;
+    });
+    var bi=-1;
+    for(var i=0;i<blocks.length;i++) if(blocks[i][0]===id){ bi=i; break; }
+    if(bi<0) return false;
+    var ti=bi+(dir<0?-1:1), keep=blocks[bi];
+    blocks[bi]=blocks[ti]; blocks[ti]=keep;
+    var next=[];
+    blocks.forEach(function(ids){ ids.forEach(function(x){ if(byId[x]) next.push(byId[x]); }); });
+    rows.forEach(function(r){ if(next.indexOf(r)<0) next.push(r); });
+    S.projectTimeline.rows=next;
+  }
+  return true;
+}
+/* 상위 항목(부모)을 바꾼 행은 새 부모의 자식들 맨 뒤로 보낸다 */
+function ptPlaceRowUnder(rowId, parentId){
+  var a=S.projectTimeline.rows, row=ptRowById(rowId);
+  if(!row) return;
+  var i=a.indexOf(row);
+  if(i<0) return;
+  a.splice(i,1);
+  var at=a.length;
+  if(parentId){
+    var sibs=ptChildRows(parentId);
+    if(sibs.length) at=a.indexOf(sibs[sibs.length-1])+1;
+    else{ var p=ptRowById(parentId); at = p ? a.indexOf(p)+1 : a.length; }
+  }
+  if(at<0||at>a.length) at=a.length;
+  a.splice(at,0,row);
 }
 function ptItemsFor(rowId, scope, period){
   var out=[], a=(S.projectTimeline&&S.projectTimeline.items)||[];
@@ -8623,7 +8825,7 @@ function renderProject(){
     barCount+=items.length;
     var lanes=ptLanes(items);
     var hh=6+Math.max(1,lanes)*PT_LANE_H;
-    h+='<div class="pt-name'+(r.parent?" child":" top")+'" data-ptrow="'+esc(r.id)+'" role="button" tabindex="0" title="이름 바꾸기 · 자식 항목 추가 · 삭제">'
+    h+='<div class="pt-name'+(r.parent?" child":" top")+'" data-ptrow="'+esc(r.id)+'" role="button" tabindex="0" title="이름 바꾸기 · 순서 바꾸기 · 자식 항목 추가 · 삭제">'
       +(r.parent?'<span class="pt-branch" aria-hidden="true">ㄴ</span>':'')
       +'<span class="pt-rname">'+esc(r.name)+'</span>'
       +'<span class="pt-redit" aria-hidden="true">⋯</span></div>';
@@ -8788,6 +8990,34 @@ function ptDeleteItem(){
 }
 
 /* ---------- 항목 대화상자 ---------- */
+/* 순서 버튼의 켜짐·꺼짐만 맞춘다 — 대화상자 안에서 여러 번 눌러도 서 있게 */
+function ptSyncRowMove(){
+  var dlg=$("#ptRowDlg");
+  if(!dlg) return;
+  var id=dlg.dataset.row||"";
+  var row=id ? ptRowById(id) : null;
+  var box=$("#ptRowMoveRow"), up=$("#ptRowUp"), dn=$("#ptRowDown");
+  if(!box||!up||!dn) return;
+  box.hidden = !row;
+  up.disabled = !row || !ptCanMoveRow(row.id,-1);
+  dn.disabled = !row || !ptCanMoveRow(row.id, 1);
+}
+/* ▲▼ — 대화상자를 닫지 않고 그 자리에서 순서를 바꾸고 표를 다시 그린다 */
+function ptMoveRowFromDlg(dir){
+  var dlg=$("#ptRowDlg");
+  var id=dlg ? (dlg.dataset.row||"") : "";
+  if(!id) return;
+  var row=ptRowById(id);
+  if(!row) return;
+  if(!ptMoveRow(id, dir)){
+    toast(dir<0 ? "이미 맨 위예요" : "이미 맨 아래예요");
+    ptSyncRowMove();
+    return;
+  }
+  scheduleSave();
+  renderProject();
+  ptSyncRowMove();
+}
 function ptOpenRow(mode, id, parentId){
   var dlg=$("#ptRowDlg");
   var row = id ? ptRowById(id) : null;
@@ -8818,6 +9048,7 @@ function ptOpenRow(mode, id, parentId){
     $("#ptRowChild").hidden=true;
     $("#ptRowFine").innerHTML="상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요.";
   }
+  ptSyncRowMove();
   dlg.hidden=false;
   /* 좁은 화면(폰)에서는 이름 칸에 바로 포커스를 주지 않는다 — 키보드가 창을 가려요 */
   if(!(window.matchMedia && window.matchMedia("(max-width:720px)").matches)){
@@ -8832,8 +9063,12 @@ function ptSaveRow(){
   var parent = $("#ptRowParent").disabled ? "" : ($("#ptRowParent").value||"");
   if(row){
     if(parent && ptChildRows(row.id).length){ toast("자식 항목이 있는 항목은 옮길 수 없어요"); return; }
+    var prevParent=row.parent||"";
     row.name=name;
     row.parent=parent;
+    /* 상위 항목이 바뀌었으면 새 부모의 자식들 맨 뒤로, 그대로면 화면 순서만 정리 */
+    if(prevParent!==parent) ptPlaceRowUnder(row.id, parent);
+    else ptRowOrderNormalize();
   }else{
     S.projectTimeline.rows.push({id:"p"+uid(), name:name, parent:parent});
   }
@@ -8941,6 +9176,8 @@ function bindProject(){
     el.addEventListener("click", function(){ $("#ptRowDlg").hidden=true; });
   });
   var rs=$("#ptRowSave"); if(rs) rs.addEventListener("click", ptSaveRow);
+  var ru=$("#ptRowUp"); if(ru) ru.addEventListener("click", function(){ ptMoveRowFromDlg(-1); });
+  var rn=$("#ptRowDown"); if(rn) rn.addEventListener("click", function(){ ptMoveRowFromDlg(1); });
   var rd=$("#ptRowDel"); if(rd) rd.addEventListener("click", ptDeleteRow);
   var rc=$("#ptRowChild");
   if(rc) rc.addEventListener("click", function(){
@@ -10451,6 +10688,11 @@ function init(){
   renderContents();
   renderCalc();
   renderProject();
+  /* 자격증 2·3회차 일정이 이번에 덧붙여졌으면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
+  if(ptCertPatched || ptEmoPatched){
+    try{ var craw=JSON.stringify(S); if(craw!==lsGet(KEY)) lsSet(KEY, craw); }catch(e){}
+    ptCertPatched=false; ptEmoPatched=false;
+  }
   setView("daily");
   renderNowLine();
   setInterval(function(){ renderNowLine(); }, 60000);
