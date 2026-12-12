@@ -2072,15 +2072,28 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .pt-hcell.weekend{color:#B98BA6}
 .pt-hcell.today{color:var(--accent-deep);background:#EAF1FF}
 .pt-hcell.last{border-right:0}
-.pt-name{position:sticky;left:0;z-index:3;background:#fff;border-right:1px solid var(--line-strong);border-bottom:1px dotted #DFE8F6;padding:4px 5px 4px 8px;display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;min-width:0;line-height:1.3;-webkit-user-select:none;user-select:none}
+.pt-name{position:sticky;left:0;z-index:3;background:#fff;border-right:1px solid var(--line-strong);border-bottom:1px dotted #DFE8F6;padding:4px 5px 4px 3px;display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;min-width:0;line-height:1.3;-webkit-user-select:none;user-select:none}
 .pt-name.top{color:var(--ink);font-weight:800;background:#FBFDFF}
-.pt-name.child{padding-left:6px}
+.pt-name.child{padding-left:5px}
 .pt-name:hover{background:#F5F9FF}
 .pt-name:focus-visible{outline:2px solid var(--accent-ring);outline-offset:-2px}
 .pt-name .pt-branch{flex:none;color:#A9BAD4;font-size:10.5px}
 .pt-name .pt-rname{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:break-word}
 .pt-name .pt-redit{flex:none;color:#B9C8DE;font-size:12px;line-height:1;padding:0 1px;opacity:.32;transition:opacity .15s}
 .pt-name:hover .pt-redit,.pt-name:focus-visible .pt-redit{opacity:1}
+/* 항목 순서 끌어서 바꾸기 — 항목 왼쪽 ⋮⋮ 핸들 (마우스·터치·애플펜슬 공통) */
+.pt-name .pt-drag{flex:none;display:grid;place-items:center;width:8px;align-self:stretch;min-height:20px;margin:0 0 0 -2px;border-radius:4px;color:#AEC0D6;font-size:9px;line-height:1;letter-spacing:-1.5px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;opacity:.75;transition:opacity .15s,background .15s,color .15s}
+.pt-name:hover .pt-drag,.pt-name:focus-within .pt-drag{opacity:1;color:var(--accent-deep)}
+.pt-name .pt-drag:hover{color:var(--accent-deep)}
+.pt-name .pt-drag:active{cursor:grabbing;color:var(--accent-deep);opacity:1}
+.pt-name.pt-dnd-src{opacity:.3}
+.pt-name.pt-dnd-before,.pt-track.pt-dnd-before{box-shadow:inset 0 2px 0 0 var(--accent-deep)}
+.pt-name.pt-dnd-after,.pt-track.pt-dnd-after{box-shadow:inset 0 -2px 0 0 var(--accent-deep)}
+.pt-name.pt-dnd-into{background:#EDF4FF;outline:1px solid var(--accent-line);outline-offset:-1px}
+.pt-name.pt-dnd-ghost{position:fixed;left:0;top:0;z-index:130;width:150px;min-height:0;margin:0;padding:5px 7px;border:1px solid var(--accent-line);border-radius:9px;background:#FBFDFF;box-shadow:0 14px 30px -12px rgba(52,62,92,.42);opacity:.97;transform:rotate(-.6deg);pointer-events:none}
+.pt-name.pt-dnd-ghost .pt-drag{opacity:1;color:var(--accent-ring)}
+.pt-name .pt-dnd-cnt{flex:none;margin-left:auto;font-size:9px;font-weight:800;letter-spacing:0;color:var(--accent-deep);background:#EAF1FC;border-radius:5px;padding:0 3px}
+html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .pt-track{grid-column:2 / -1;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-self:stretch;border-bottom:1px dotted #DFE8F6}
 .pt-cell{border-right:1px dotted #E9F0FA;min-width:0}
 .pt-cell:last-child{border-right:0}
@@ -2110,15 +2123,13 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .pt-type button.on{background:var(--accent-soft);color:var(--accent-deep)}
 .pt-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}
 .pt-check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
-.pt-move{display:flex;gap:6px;min-width:0}
-.pt-move .btn{flex:1;justify-content:center;padding:7px 8px;min-height:34px;font-size:12px;font-weight:800}
 /* 확인 창은 다른 창(바·마커 편집 등) 위에 뜨도록 한 겹 더 올린다 */
 #askDlg{z-index:95}
 @media (max-width:720px){
   .pt-wrap{gap:8px}
   .pt-board{padding:10px 10px 9px}
   .pt-seg button{padding:5px 12px;font-size:12px}
-  .pt-name{font-size:10.5px;padding:3px 4px 3px 6px}
+  .pt-name{font-size:10.5px;padding:3px 4px 3px 3px}
   .pt-name .pt-redit{opacity:.5}
   .pt-hcell{font-size:9px}
   .pt-note{font-size:9.5px}
@@ -2126,7 +2137,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
   .pt-colors button{width:30px;height:26px}
 }
 @media print{
-  .pt-seg,#ptRowAddBtn,#ptBarAddBtn,.pt-note,.pt-name .pt-redit{display:none!important}
+  .pt-seg,#ptRowAddBtn,#ptBarAddBtn,.pt-note,.pt-name .pt-redit,.pt-name .pt-drag{display:none!important}
   #viewProject .pt-scroll{overflow:visible;border:0;border-radius:0}
   #viewProject .pt-grid{min-width:0!important;grid-template-columns:minmax(76px,104px) repeat(var(--pt-print-n,31),minmax(0,1fr))!important}
 }
@@ -2791,7 +2802,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 
         <p class="pt-note">
           <b id="ptSum">항목 0개</b>
-          <span class="tip">빈 칸을 누르면 그 항목·날짜로 <b>바/마커</b>가 열리고, 바를 누르면 고치거나 지울 수 있어요. 항목 이름을 누르면 이름 바꾸기·<b>순서 바꾸기(▲▼)</b>·자식 항목 추가·삭제. 좁은 화면은 표를 좌우로 밀어 31일(12월)까지 봐요.</span>
+          <span class="tip">빈 칸을 누르면 그 항목·날짜로 <b>바/마커</b>가 열리고, 바를 누르면 고치거나 지울 수 있어요. 항목 왼쪽 <b>⋮⋮</b>를 끌어 순서를 바꾸고(상위 항목은 자식과 한 덩어리로), 항목 이름을 누르면 이름 바꾸기·자식 항목 추가·삭제. 좁은 화면은 표를 좌우로 밀어 31일(12월)까지 봐요.</span>
         </p>
       </section>
     </div>
@@ -2831,7 +2842,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
         <li><b>소비일지</b> — 콘텐츠 탭과 같은 모양으로 정리했어요. 맨 위 왼쪽에 <b>소비일지</b>와 전체 건수, 오른쪽에 <b>🏷️ 분류 관리</b>·<b>＋ 추가</b>가 있고, 누르면 <b>＋ 추가</b>가 날짜·구분(지출/수입)·분류·시간·구매내역·금액·상세 내역을 적는 창을 엽니다(수정도 같은 창). 그 아래 <b>총 지출·총 수입·잔액</b> 카드 3칸은 고른 달과 필터에 맞춰 다시 계산되고, <b>분류(전체·수입·지출)</b>와 <b>세부 분류</b>·<b>정렬(최신순·날짜순·높은금액순)</b> 칩으로 걸러 볼 수 있어요. <b>세부 분류</b>는 <b>지출·수입 두 줄</b>로 나뉘어 있고, 각 줄의 <i>전체</i>는 그 구분 전체, 옆 칩들은 그 구분의 분류예요. 본문은 <b>2단</b>이라 왼쪽 <b>상세 내역</b> 카드 옆에 <b>분류별 모아보기</b> 카드가 있고(좁은 화면은 아래로 쌓임), 이 카드가 그 달 전체의 분류별 금액을 <b>색 점 · 분류명 · 금액 · 진행 막대바 · N건 · N%</b>로 모아 보여 줘요(막대와 %는 그 달 지출 합계 기준, 수입은 막대 없이 금액·건수만 아래에). 분류를 누르면 그 분류로 바로 걸러지고(세부 칩을 고르면 지출·수입 구분도 함께 맞춰져요). 왼쪽 카드 맨 위 <b>‹ 2026년 11월 › 이번 달</b>로 달을 옮기고 오른쪽에 <b>N건</b>, 아래에 상세 내역 목록이 <b>날짜 · 카테고리 · 시간 · 내역 · 금액 · 구분</b> 순으로 놓이며 행을 누르면 수정, <b>✎</b>·<b>✕</b>로 수정·삭제, 맨 아래에 합계 줄이 있어요. 일간 소비일지 열과 주간 소비일지 탭은 한 건을 <b>1줄 분류·수입/지출 · 2줄 시간·내역·금액 · 3줄 상세 내역</b> 카드로 보여 줘요. 한 달 지출(−)과 수입(+)을 달력으로 모아 보는 <b>소비일지 달력</b>은 <b>월간</b> 탭의 <b>소비일지</b> 색인에 있어요 — 날짜 숫자 오른쪽 위에 그날 하루 총액(−지출, +수입)이 알약으로 붙고, 칸 안에 그날 내역이 <b>분류 · 내역 · 금액</b>으로 전부 나오며(내역이 많으면 칸이 자동으로 높아짐), 날짜 칸을 누르면 그날 일간으로 넘어가요.</li>
         <li><b>콘텐츠</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일 · 승인일 · 출시일</b>을 따로 적고(필요한 날짜만 적어도 저장돼요), 목록에는 제안일·승인일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·승인일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 세 날짜·단가·판매 세 줄로 접혀요). 콘텐츠 유형은 <b>이모티콘 · 미니티콘</b> 가운데 고르고(미니티콘은 목록 이름 앞에 작은 이름표가 붙어요), <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 승인일은 <b>승인</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 콘텐츠 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 콘텐츠에 이미 수익이 난 콘텐츠(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 콘텐츠를 바로 열 수 있어요.</li>
         <li><b>정산</b> — 플랫폼 수수료와 세금을 떼고 건당·월에 얼마 남는지 계산해요. 맨 위 카드에서 플랫폼(<b>스마트스토어 · 카카오 이모티콘 · 네이버 OGQ · 릿툰 커미션 · 크라우드픽 · 직접 입력</b>)을 고르고 판매가·원가·배송비(<b>디지털 상품</b>이면 0원)·월 판매량·세금을 적으면, 오른쪽 <b>건당 정산</b>에 수수료와 세금이 한 줄씩 빠지고 <b>실수령·순수익</b>과 비중 막대가 바로 나와요(맨 위 4칸은 월 합계). <b>수수료율</b>은 공개 자료로 확인한 기준값이 들어 있고 % 칸에서 직접 고치면 그 플랫폼에 그대로 저장돼요(<b>수수료 기본값</b> 버튼으로 되돌리기). 아래 <b>목표 역산</b>은 목표 월 순수익을 넣으면 몇 건 팔아야 하는지와 하루 평균·예상 매출을 보여 주고, <b>비교</b>는 <b>＋ 이 조건 담기</b>로 담은 조건을 나란히 보여 줘요(담은 조건은 저장돼 다른 기기와도 이어져요). 맨 아래 <b>수수료 기준과 출처</b>를 펼치면 어느 자료로 잡은 값인지 확인할 수 있어요.</li>
-        <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 이름을 누르면 <b>이름 바꾸기 · 순서 바꾸기(▲▼) · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(상위 항목은 자식과 한 덩어리로, 자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
+        <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 항목 왼쪽 <b>⋮⋮</b>를 끌면 순서가 바뀌고 — 상위 항목은 자식과 한 덩어리로 통째로 옮겨지고, 자식은 다른 상위 항목의 자식 줄에 놓으면 그 아래로 들어가요(맨 아래로 옮길 때는 상위 항목 줄에 놓으면 돼요). 이름을 누르면 <b>이름 바꾸기 · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
         <li><b>일간 열</b> — <b>건강</b>은 위에서부터 몸무게 → 오늘의 한 줄 → 식단(시간·시간대·내용, 여러 줄 가능)을 적고, 아래 트래커 한 칸에 물·약·에너지·장건강(안감·정상·딱딱함·설사·혈변 중 하나, 누르면 선택·다시 누르면 해제)·기분(5단계)을 모아 둡니다. <b>작업·자기개발·일정·여가 시간</b>은 분류·상세 내역이 붙은 카드로 적어요(작업·자기개발·일정은 앞의 실행 여부 버튼으로 완료 상태도 남겨요). <b>소비일지</b>는 맨 위에 오늘 지출·오늘 수입과 이번 달 지출·수입 합계를 두고, 그 아래에서 수입/지출을 골라 시간·분류·내용·금액·상세 내역을 적어요. 기분 이모지는 월간 달력에도 표시됩니다.</li>
         <li><b>피드백</b> — <b>작업·자기개발·일정·소비일지·여가 시간</b> 열 맨 아래 칸에 그날의 회고를 적어요. 날짜마다 따로 저장되고, 화면을 넓게 보면 건강 열과 같은 높이까지 채워집니다.</li>
         <li><b>월간</b> — 한 달을 달력 한 장으로 모아 봐요. 위 색인 탭(<b>전체 · 할일 · 자기개발 · 여가 · 소비일지</b>)으로 그 분류만 펼쳐 보거나 <b>소비일지 달력</b>으로 바꿔 보고, 아래 통계도 고른 탭에 맞춰 바뀌어요(<b>소비일지</b>는 이번 달 지출·수입·순합계와 분류별 지출 합계). 날짜를 누르면 그날 일간으로 바로 넘어가고, <b>이달의 목표</b>·<b>한 줄 리뷰</b>는 아래 통계와 함께 자동 저장돼요.</li>
@@ -2939,8 +2950,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
     <div class="dlg-body entry-form">
       <label class="f"><span>이름</span><input id="ptRowName" maxlength="40" placeholder="예: 카카오톡" aria-label="항목 이름"></label>
       <label class="f"><span>위치</span><select id="ptRowParent" aria-label="상위 항목"></select></label>
-      <div class="f" id="ptRowMoveRow" hidden><span>순서</span><span class="pt-move"><button type="button" class="btn ghost" id="ptRowUp" aria-label="위로 이동">▲ 위로</button><button type="button" class="btn ghost" id="ptRowDown" aria-label="아래로 이동">▼ 아래로</button></span></div>
-      <p class="cfine" id="ptRowFine">상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요.</p>
+      <p class="cfine" id="ptRowFine">상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요. 순서는 표에서 항목 왼쪽 <b>⋮⋮</b>를 끌어 바꿔요.</p>
       <div class="row">
         <button class="btn ghost" id="ptRowChild" hidden>＋ 자식 항목</button>
         <button class="btn danger" id="ptRowDel" hidden>삭제</button>
@@ -8882,48 +8892,280 @@ function ptRowOrderNormalize(){
   if(S.projectTimeline) S.projectTimeline.rows=out;
   return out;
 }
-function ptRowInfo(id){
-  var row=ptRowById(id);
-  if(!row) return null;
-  var list = row.parent ? ptChildRows(row.parent) : ptTopRows();
-  for(var i=0;i<list.length;i++) if(list[i].id===row.id)
-    return {row:row, child:!!row.parent, idx:i, count:list.length};
-  return {row:row, child:!!row.parent, idx:-1, count:list.length};
+/* ---------- 항목 순서 끌어서 바꾸기 (⋮⋮ 핸들) ----------
+   화면 순서는 rows 배열 순서를 그대로 따른다(상위 항목 → 바로 뒤에 그 자식들).
+   · 상위 항목: 자식들과 한 덩어리로 통째로 옮긴다(다른 상위 항목 블록의 위/아래로만 놓는다).
+   · 자식 항목: 자식 줄 위/아래로 옮기고, 다른 상위 항목의 자식 줄에 놓으면 parent 가 바뀐다.
+     상위 항목 줄에 놓으면 그 항목의 자식 맨 뒤로 들어간다.
+   마우스는 5px, 터치·애플펜슬은 6px 끌면 바로 시작 — 출발점이 핸들뿐이라 표의 가로 밀기와 섞이지 않는다. */
+var PTD_CFG={mousePx:5, touchPx:6, edgePx:76, scrollMax:18};
+var PTD={armed:false, active:false, down:null, ghost:null, grip:{x:0,y:0}, rows:null, src:null, id:"",
+         top:false, mark:null, markAfter:false, into:null, drop:null, raf:null,
+         lastX:0, lastY:0, moved:0, suppress:false};
+
+function ptdNames(){ return $$(".pt-name[data-ptrow]", $("#ptGrid")); }
+function ptdName(id){
+  var g=$("#ptGrid");
+  if(!g) return null;
+  return g.querySelector('.pt-name[data-ptrow="'+String(id).replace(/["\\]/g,"")+'"]');
 }
-function ptCanMoveRow(id, dir){
-  var info=ptRowInfo(id);
-  if(!info || info.idx<0) return false;
-  return dir<0 ? info.idx>0 : info.idx<info.count-1;
+function ptdTrack(id){
+  var g=$("#ptGrid");
+  if(!g) return null;
+  return g.querySelector('.pt-track[data-ptrow="'+String(id).replace(/["\\]/g,"")+'"]');
 }
-/* 상위 항목은 자식들과 한 덩어리로, 자식은 같은 상위 항목 안에서 위아래로 옮긴다.
-   저장·다시 그리기는 부르는 쪽에서 맡는다 — 대화상자를 닫지 않고 여러 번 눌러도 되도록. */
-function ptMoveRow(id, dir){
-  var rows=ptRowOrderNormalize();
-  var info=ptRowInfo(id);
-  if(!info || info.idx<0 || !ptCanMoveRow(id, dir)) return false;
-  if(info.child){
-    var sibs=ptChildRows(info.row.parent), other=sibs[info.idx+(dir<0?-1:1)];
-    var ia=rows.indexOf(info.row), ib=rows.indexOf(other);
-    if(ia<0||ib<0) return false;
-    rows[ia]=other; rows[ib]=info.row;
-  }else{
-    var byId={}; rows.forEach(function(r){ byId[r.id]=r; });
-    var blocks=ptTopRows().map(function(t){
-      var ids=[t.id];
-      ptChildRows(t.id).forEach(function(c){ ids.push(c.id); });
-      return ids;
-    });
-    var bi=-1;
-    for(var i=0;i<blocks.length;i++) if(blocks[i][0]===id){ bi=i; break; }
-    if(bi<0) return false;
-    var ti=bi+(dir<0?-1:1), keep=blocks[bi];
-    blocks[bi]=blocks[ti]; blocks[ti]=keep;
-    var next=[];
-    blocks.forEach(function(ids){ ids.forEach(function(x){ if(byId[x]) next.push(byId[x]); }); });
-    rows.forEach(function(r){ if(next.indexOf(r)<0) next.push(r); });
-    S.projectTimeline.rows=next;
+/* 화면 순서 그대로 상위 항목 블록 = [상위 항목, 그 자식들…] 묶음 */
+function ptdBlocks(names){
+  var out=[], cur=null;
+  (names||[]).forEach(function(el){
+    var r=ptRowById(el.dataset.ptrow);
+    if(!r) return;
+    if(!r.parent){ cur={top:r.id, els:[el]}; out.push(cur); }
+    else if(cur && r.parent===cur.top) cur.els.push(el);
+    else { cur={top:r.parent, els:[el]}; out.push(cur); }
+  });
+  return out;
+}
+function ptdTouchBlock(e){ if(e.cancelable) e.preventDefault(); }
+
+function ptdDown(e){
+  if(PTD.active) return;
+  if(e.pointerType==="mouse" && e.button!==0) return;
+  var h=e.target.closest ? e.target.closest(".pt-drag") : null;
+  if(!h || !h.closest("#ptGrid")) return;
+  var nm=h.closest(".pt-name[data-ptrow]");
+  if(!nm) return;
+  var row=ptRowById(nm.dataset.ptrow);
+  var names=ptdNames();
+  if(!row || names.length<2) return;           /* 항목이 하나면 바꿀 순서가 없다 */
+  PTD.armed=true; PTD.moved=0; PTD.suppress=false;
+  PTD.down={x:e.clientX, y:e.clientY, el:nm, pointerId:e.pointerId, type:e.pointerType||"mouse"};
+  PTD.rows=names; PTD.src=nm; PTD.id=row.id; PTD.top=!row.parent;
+  try{ nm.setPointerCapture(e.pointerId); }catch(err){}
+}
+
+function ptdMove(e){
+  if(!PTD.armed || !PTD.down || e.pointerId!==PTD.down.pointerId) return;
+  var dx=e.clientX-PTD.down.x, dy=e.clientY-PTD.down.y;
+  var dist=Math.sqrt(dx*dx+dy*dy);
+  if(!PTD.active){
+    var need = PTD.down.type==="mouse" ? PTD_CFG.mousePx : PTD_CFG.touchPx;
+    if(dist<need) return;
+    ptdStart(e.clientX, e.clientY);
   }
+  if(e.cancelable) e.preventDefault();
+  PTD.moved=Math.max(PTD.moved, dist);
+  ptdPaint(e.clientX, e.clientY);
+}
+
+function ptdStart(x,y){
+  var d=PTD.down;
+  if(!d) return;
+  var r=d.el.getBoundingClientRect();
+  PTD.grip={x:d.x-r.left, y:d.y-r.top};
+  PTD.active=true; PTD.moved=0;
+  var g=d.el.cloneNode(true);
+  g.removeAttribute("data-ptrow");
+  g.classList.remove("pt-dnd-src","pt-dnd-before","pt-dnd-after","pt-dnd-into");
+  g.classList.add("pt-dnd-ghost");
+  g.style.width=Math.round(Math.min(Math.max(r.width,120),190))+"px";
+  var kids=PTD.top ? ptChildRows(PTD.id).length : 0;
+  if(kids){
+    var b=document.createElement("span");
+    b.className="pt-dnd-cnt";
+    b.textContent="자식 "+kids;
+    g.appendChild(b);
+  }
+  document.body.appendChild(g);
+  PTD.ghost=g;
+  d.el.classList.add("pt-dnd-src");
+  document.documentElement.classList.add("ptdnd-on");
+  document.addEventListener("touchmove", ptdTouchBlock, {passive:false});
+  if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(err){} }
+  ptdPaint(x,y);
+  if(!PTD.raf) PTD.raf=requestAnimationFrame(ptdAutoScroll);
+}
+
+/* 놓일 자리를 정하고 표시한다 — 상위 항목은 블록 단위, 자식은 줄 단위 */
+function ptdPaint(x,y){
+  PTD.lastX=x; PTD.lastY=y;
+  if(PTD.ghost){
+    var lift=(PTD.down && PTD.down.type!=="mouse") ? 24 : 0;
+    PTD.ghost.style.left=Math.round(x-PTD.grip.x)+"px";
+    PTD.ghost.style.top =Math.round(y-PTD.grip.y-lift)+"px";
+  }
+  var names=(PTD.rows||[]).filter(function(el){ return el!==PTD.src; });
+  var drop=null, mark=null, after=false, into=null;
+  if(PTD.top){
+    var blocks=ptdBlocks(PTD.rows).filter(function(b){ return b.top!==PTD.id; });
+    var prev=null;
+    for(var i=0;i<blocks.length;i++){
+      var els=blocks[i].els;
+      var t=els[0].getBoundingClientRect(), b2=els[els.length-1].getBoundingClientRect();
+      if(y < t.top + (b2.bottom-t.top)/2){
+        drop={beforeId:blocks[i].top}; mark=els[0]; after=false; break;
+      }
+      prev=els[els.length-1];
+    }
+    if(!drop && prev){ drop={beforeId:""}; mark=prev; after=true; }
+  }else{
+    var before=null, bi=-1;
+    for(var k=0;k<names.length;k++){
+      var bb=names[k].getBoundingClientRect();
+      if(y < bb.top + bb.height/2){ before=names[k]; bi=k; break; }
+    }
+    var prevEl = before ? (bi>0 ? names[bi-1] : null) : (names.length ? names[names.length-1] : null);
+    var prevRow = prevEl ? ptRowById(prevEl.dataset.ptrow) : null;
+    var beforeRow = before ? ptRowById(before.dataset.ptrow) : null;
+    if(beforeRow && beforeRow.parent){                 /* 자식 줄 위쪽 → 그 자식 앞으로 */
+      drop={parentId:beforeRow.parent, beforeId:beforeRow.id};
+      mark=before; after=false;
+    }else if(prevRow){                                 /* 앞줄 뒤(그 자식들 맨 뒤)로 */
+      var pid=prevRow.parent||prevRow.id;
+      drop={parentId:pid, beforeId:""};
+      mark=prevEl; after=true;
+      if(!prevRow.parent) into=pid;
+    }else if(beforeRow){                               /* 맨 위 상위 항목의 첫 자식으로 */
+      drop={parentId:beforeRow.id, beforeId:""};
+      mark=before; after=true; into=beforeRow.id;
+    }
+  }
+  PTD.drop=drop;
+  if(mark!==PTD.mark || after!==PTD.markAfter || into!==PTD.into){
+    if(PTD.mark) ptdUnmark(PTD.mark);
+    if(PTD.into && PTD.into!==into) ptdMarkInto(PTD.into, false);
+    PTD.mark=mark; PTD.markAfter=after; PTD.into=into;
+    if(mark){
+      mark.classList.add(after?"pt-dnd-after":"pt-dnd-before");
+      var tr=ptdTrack(mark.dataset.ptrow);
+      if(tr) tr.classList.add(after?"pt-dnd-after":"pt-dnd-before");
+    }
+    if(into) ptdMarkInto(into, true);
+  }
+}
+function ptdUnmark(el){
+  if(!el) return;
+  el.classList.remove("pt-dnd-before","pt-dnd-after");
+  var tr=ptdTrack(el.dataset.ptrow);
+  if(tr) tr.classList.remove("pt-dnd-before","pt-dnd-after");
+}
+function ptdMarkInto(topId, on){
+  var el=ptdName(topId);
+  if(el) el.classList.toggle("pt-dnd-into", !!on);
+}
+
+function ptdAutoScroll(){
+  PTD.raf=null;
+  if(!PTD.active) return;
+  var y=PTD.lastY, moved=false;
+  if(y<PTD_CFG.edgePx){ window.scrollBy(0,-PTD_CFG.scrollMax); moved=true; }
+  else if(y>window.innerHeight-PTD_CFG.edgePx){ window.scrollBy(0,PTD_CFG.scrollMax); moved=true; }
+  if(moved) ptdPaint(PTD.lastX, PTD.lastY);
+  if(PTD.active) PTD.raf=requestAnimationFrame(ptdAutoScroll);
+}
+
+function ptdUp(e){
+  if(!PTD.armed || !PTD.down) return;
+  if(e && e.pointerId!=null && e.pointerId!==PTD.down.pointerId) return;
+  if(!PTD.active){ PTD.armed=false; PTD.down=null; PTD.rows=null; PTD.src=null; return; }
+  var id=PTD.id, top=PTD.top, drop=PTD.drop;
+  ptdReset();
+  PTD.suppress=true;                       /* 드래그 뒤 따라오는 click(이름 눌러 수정창) 무시 */
+  setTimeout(function(){ PTD.suppress=false; }, 400);
+  if(drop) ptdApply(id, top, drop);
+}
+
+function ptdReset(){
+  if(PTD.ghost && PTD.ghost.parentNode) PTD.ghost.parentNode.removeChild(PTD.ghost);
+  PTD.ghost=null;
+  if(PTD.src) PTD.src.classList.remove("pt-dnd-src");
+  if(PTD.mark) ptdUnmark(PTD.mark);
+  if(PTD.into) ptdMarkInto(PTD.into, false);
+  document.documentElement.classList.remove("ptdnd-on");
+  document.removeEventListener("touchmove", ptdTouchBlock, {passive:false});
+  if(PTD.raf){ cancelAnimationFrame(PTD.raf); PTD.raf=null; }
+  PTD.armed=false; PTD.active=false; PTD.down=null; PTD.rows=null; PTD.src=null; PTD.id="";
+  PTD.top=false; PTD.mark=null; PTD.markAfter=false; PTD.into=null; PTD.drop=null; PTD.moved=0;
+}
+function ptdClickGuard(e){
+  if(!PTD.suppress) return;
+  PTD.suppress=false;
+  e.stopPropagation(); e.preventDefault();
+}
+
+/* ---------- 순서 반영 ----------
+   rows 배열 자체를 화면 순서로 다시 깔고, 바뀐 게 없으면 저장하지 않는다. */
+function ptdOrderIds(){ return ptOrderedRows().map(function(r){ return r.id; }).join(","); }
+function ptdMoveTopBlock(id, beforeId){
+  var arr=ptRowOrderNormalize();
+  var ids=[id];
+  ptChildRows(id).forEach(function(c){ ids.push(c.id); });
+  if(beforeId && ids.indexOf(beforeId)>=0) return false;
+  var moving=[], rest=[];
+  arr.forEach(function(r){ (ids.indexOf(r.id)>=0 ? moving : rest).push(r); });
+  if(!moving.length) return false;
+  var at=rest.length;
+  if(beforeId){
+    for(var i=0;i<rest.length;i++) if(rest[i].id===beforeId){ at=i; break; }
+  }
+  rest.splice.apply(rest, [at,0].concat(moving));
+  S.projectTimeline.rows=rest;
   return true;
+}
+/* 자식을 parentId 의 자식으로 — beforeId 가 있으면 그 자식 앞으로, 없으면 맨 뒤로 */
+function ptdMoveChild(id, parentId, beforeId){
+  var row=ptRowById(id);
+  if(!row || !parentId || parentId===id) return false;
+  var arr=ptRowOrderNormalize();
+  var from=arr.indexOf(row);
+  if(from<0) return false;
+  arr.splice(from,1);
+  row.parent=parentId;
+  var at=arr.length;
+  if(beforeId){
+    for(var i=0;i<arr.length;i++) if(arr[i].id===beforeId){ at=i; break; }
+  }else{
+    var sibs=ptChildRows(parentId);
+    if(sibs.length) at=arr.indexOf(sibs[sibs.length-1])+1;
+    else { var p=ptRowById(parentId); at = p ? arr.indexOf(p)+1 : arr.length; }
+  }
+  if(at<0||at>arr.length) at=arr.length;
+  arr.splice(at,0,row);
+  return true;
+}
+function ptdApply(id, isTop, drop){
+  if(!ptRowById(id) || !drop) return false;
+  var snapshot=((S.projectTimeline&&S.projectTimeline.rows)||[]).map(function(r){
+    var o={}; Object.keys(r).forEach(function(k){ o[k]=r[k]; }); return o;
+  });
+  var before=ptdOrderIds();
+  if(isTop) ptdMoveTopBlock(id, drop.beforeId||"");
+  else ptdMoveChild(id, drop.parentId||"", drop.beforeId||"");
+  if(ptdOrderIds()===before) return false;        /* 제자리에 놓음 */
+  scheduleSave();
+  renderProject();
+  toast(isTop ? "상위 항목을 자식과 함께 옮겼어요" : "항목 순서를 바꿨어요", "되돌리기", function(){
+    S.projectTimeline.rows=snapshot;
+    scheduleSave();
+    renderProject();
+  });
+  return true;
+}
+/* 키보드로도 순서를 바꾼다 — 항목에 포커스를 두고 Alt+↑/↓ */
+function ptdNudge(id, dir){
+  var row=ptRowById(id);
+  if(!row) return false;
+  ptRowOrderNormalize();
+  if(!row.parent){
+    var tops=ptTopRows(), i=tops.indexOf(row), j=i+dir;
+    if(i<0 || j<0 || j>=tops.length) return false;
+    var nb = dir<0 ? tops[j].id : (tops[j+1] ? tops[j+1].id : "");
+    return ptdApply(id, true, {beforeId:nb});
+  }
+  var sibs=ptChildRows(row.parent), k=sibs.indexOf(row), m=k+dir;
+  if(k<0 || m<0 || m>=sibs.length) return false;
+  var cb = dir<0 ? sibs[m].id : (sibs[m+1] ? sibs[m+1].id : "");
+  return ptdApply(id, false, {parentId:row.parent, beforeId:cb});
 }
 /* 상위 항목(부모)을 바꾼 행은 새 부모의 자식들 맨 뒤로 보낸다 */
 function ptPlaceRowUnder(rowId, parentId){
@@ -9033,7 +9275,8 @@ function renderProject(){
     barCount+=items.length;
     var lanes=ptLanes(items);
     var hh=6+Math.max(1,lanes)*PT_LANE_H;
-    h+='<div class="pt-name'+(r.parent?" child":" top")+'" data-ptrow="'+esc(r.id)+'" role="button" tabindex="0" title="이름 바꾸기 · 순서 바꾸기 · 자식 항목 추가 · 삭제">'
+    h+='<div class="pt-name'+(r.parent?" child":" top")+'" data-ptrow="'+esc(r.id)+'" role="button" tabindex="0" title="이름 바꾸기 · 자식 항목 추가 · 삭제 (순서는 왼쪽 ⋮⋮를 끌어서)">'
+      +'<span class="pt-drag" role="button" tabindex="-1" title="끌어서 순서 바꾸기" aria-label="‘'+esc(r.name)+'’ 순서 바꾸기 — 끌어서 위아래로 옮겨요'+(r.parent?'':' (자식 항목까지 한 덩어리로 움직여요)')+'">⋮⋮</span>'
       +(r.parent?'<span class="pt-branch" aria-hidden="true">ㄴ</span>':'')
       +'<span class="pt-rname">'+esc(r.name)+'</span>'
       +'<span class="pt-redit" aria-hidden="true">⋯</span></div>';
@@ -9198,34 +9441,6 @@ function ptDeleteItem(){
 }
 
 /* ---------- 항목 대화상자 ---------- */
-/* 순서 버튼의 켜짐·꺼짐만 맞춘다 — 대화상자 안에서 여러 번 눌러도 서 있게 */
-function ptSyncRowMove(){
-  var dlg=$("#ptRowDlg");
-  if(!dlg) return;
-  var id=dlg.dataset.row||"";
-  var row=id ? ptRowById(id) : null;
-  var box=$("#ptRowMoveRow"), up=$("#ptRowUp"), dn=$("#ptRowDown");
-  if(!box||!up||!dn) return;
-  box.hidden = !row;
-  up.disabled = !row || !ptCanMoveRow(row.id,-1);
-  dn.disabled = !row || !ptCanMoveRow(row.id, 1);
-}
-/* ▲▼ — 대화상자를 닫지 않고 그 자리에서 순서를 바꾸고 표를 다시 그린다 */
-function ptMoveRowFromDlg(dir){
-  var dlg=$("#ptRowDlg");
-  var id=dlg ? (dlg.dataset.row||"") : "";
-  if(!id) return;
-  var row=ptRowById(id);
-  if(!row) return;
-  if(!ptMoveRow(id, dir)){
-    toast(dir<0 ? "이미 맨 위예요" : "이미 맨 아래예요");
-    ptSyncRowMove();
-    return;
-  }
-  scheduleSave();
-  renderProject();
-  ptSyncRowMove();
-}
 function ptOpenRow(mode, id, parentId){
   var dlg=$("#ptRowDlg");
   var row = id ? ptRowById(id) : null;
@@ -9245,8 +9460,8 @@ function ptOpenRow(mode, id, parentId){
     $("#ptRowDel").hidden=false;
     $("#ptRowChild").hidden = !!row.parent;
     $("#ptRowFine").innerHTML = kids
-      ? "자식 항목이 있는 상위 항목은 다른 항목 아래로 옮길 수 없어요."
-      : "상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요.";
+      ? "자식 항목이 있는 상위 항목은 다른 항목 아래로 옮길 수 없어요. 자식까지 함께 움직일 때는 표에서 <b>⋮⋮</b>를 끌어요."
+      : "상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요. 순서는 표에서 <b>⋮⋮</b>를 끌어 바꿔요.";
   }else{
     $("#ptRowTitle").textContent="항목 추가";
     $("#ptRowName").value="";
@@ -9254,9 +9469,8 @@ function ptOpenRow(mode, id, parentId){
     $("#ptRowParent").value=parentId||"";
     $("#ptRowDel").hidden=true;
     $("#ptRowChild").hidden=true;
-    $("#ptRowFine").innerHTML="상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요.";
+    $("#ptRowFine").innerHTML="상위 항목을 고르면 <b>ㄴ</b> 자식으로 들여 써요. 순서는 표에서 <b>⋮⋮</b>를 끌어 바꿔요.";
   }
-  ptSyncRowMove();
   dlg.hidden=false;
   /* 좁은 화면(폰)에서는 이름 칸에 바로 포커스를 주지 않는다 — 키보드가 창을 가려요 */
   if(!(window.matchMedia && window.matchMedia("(max-width:720px)").matches)){
@@ -9345,12 +9559,28 @@ function bindProject(){
       if(cell) ptOpenItem({row:cell.dataset.ptrow, unit:+cell.dataset.ptunit});
     });
     grid.addEventListener("keydown", function(e){
-      if(e.key!=="Enter" && e.key!==" ") return;
       var nm=e.target.closest && e.target.closest(".pt-name");
       if(!nm) return;
+      /* Alt+↑/↓ — 핸들을 끌 수 없는 키보드에서도 순서 바꾸기 */
+      if(e.altKey && (e.key==="ArrowUp" || e.key==="ArrowDown")){
+        e.preventDefault();
+        if(!ptdNudge(nm.dataset.ptrow, e.key==="ArrowUp" ? -1 : 1)){
+          toast(e.key==="ArrowUp" ? "이미 이 묶음의 맨 위예요" : "이미 이 묶음의 맨 아래예요");
+        }
+        return;
+      }
+      if(e.key!=="Enter" && e.key!==" ") return;
       e.preventDefault();
       ptOpenRow("edit", nm.dataset.ptrow, "");
     });
+    /* 항목 순서 끌어서 바꾸기 (⋮⋮ 핸들 · 마우스·터치·Apple Pencil 모두 Pointer Events로 처리) */
+    grid.addEventListener("pointerdown", ptdDown);
+    document.addEventListener("pointermove", ptdMove, {passive:false});
+    document.addEventListener("pointerup", ptdUp);
+    document.addEventListener("pointercancel", ptdUp);
+    document.addEventListener("click", ptdClickGuard, true);
+    grid.addEventListener("contextmenu", function(e){ if(PTD.active) e.preventDefault(); });
+    window.addEventListener("blur", function(){ if(PTD.armed || PTD.active) ptdReset(); });
   }
   var ty=$("#ptType");
   if(ty) ty.addEventListener("click", function(e){
@@ -9384,8 +9614,6 @@ function bindProject(){
     el.addEventListener("click", function(){ $("#ptRowDlg").hidden=true; });
   });
   var rs=$("#ptRowSave"); if(rs) rs.addEventListener("click", ptSaveRow);
-  var ru=$("#ptRowUp"); if(ru) ru.addEventListener("click", function(){ ptMoveRowFromDlg(-1); });
-  var rn=$("#ptRowDown"); if(rn) rn.addEventListener("click", function(){ ptMoveRowFromDlg(1); });
   var rd=$("#ptRowDel"); if(rd) rd.addEventListener("click", ptDeleteRow);
   var rc=$("#ptRowChild");
   if(rc) rc.addEventListener("click", function(){
