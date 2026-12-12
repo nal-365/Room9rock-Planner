@@ -1653,7 +1653,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 /* 목록 보기 — 콘텐츠를 한 줄씩 훑는 표. 넓은 화면은 8칸 표, 좁은 화면은 두 줄 행으로 접힌다 */
 .clist{background:var(--paper2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .clist.is-empty{border:0;background:transparent;overflow:visible}
-.clhead,.clrow{display:grid;grid-template-columns:78px 62px minmax(0,1fr) 82px 82px 96px 110px 112px;gap:8px;align-items:center}
+.clhead,.clrow{display:grid;grid-template-columns:74px 58px minmax(0,1fr) 74px 74px 74px 90px 106px 106px;gap:8px;align-items:center}
 .clhead{padding:6px 12px;background:#F6F9FF;border-bottom:1px solid var(--line);font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#9FB2CD;line-height:1.4}
 .clhead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clhead .h-acts{text-align:right}
@@ -1668,6 +1668,8 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .cl-memo a:hover{text-decoration:underline}
 .cl-d{position:relative;min-width:0;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis}
 .cl-d.none{color:#A9BAD3}
+/* 콘텐츠 유형 — 미니티콘만 이름 앞에 작은 이름표로 붙인다(이모티콘은 표시하지 않음) */
+.cl-tag{display:inline-block;margin-right:4px;padding:0 4px;border-radius:4px;background:#EFEBFB;color:#5B4C8A;font-size:9px;font-weight:800;line-height:1.5;letter-spacing:0;vertical-align:1px;font-style:normal}
 /* 넓은 화면에서는 표 머리가 이름표를 대신하므로, 좁은 화면에서만 이름표를 드러낸다 */
 .cl-k{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cl-sale{position:relative;display:flex;flex-direction:column;min-width:0;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1746,11 +1748,13 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .ccell .mcell-head .cc-dot{width:7px;height:7px;border-radius:50%;background:#A9DCC4;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .ccell .cc-chips{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cchip{display:flex;align-items:flex-start;gap:3px;max-width:100%;border:0;border-radius:5px;padding:2px 5px;background:var(--c);color:#3A4560;font-size:10px;font-weight:800;line-height:1.4;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);touch-action:manipulation;font-family:var(--sans)}
-/* 제안일 배지는 플랫폼 색을 흠뻑 묽힌 면, 출시일 배지는 플랫폼 색을 꽉 채운다 */
+/* 제안일 배지는 플랫폼 색을 흠뻑 묽힌 면, 승인일은 그 중간, 출시일은 꽉 채운다 */
 .cchip.sub{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.cchip.appr{background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
 .cchip.rel{background:var(--c)}
 .cchip .ck{flex:none;border-radius:3px;padding:0 3px;margin-top:1px;font-size:8.5px;line-height:1.5;letter-spacing:0;font-weight:800;background:rgba(255,255,255,.66);color:#4C5C7C}
 .cchip.sub .ck{background:var(--c);color:#3A4560}
+.cchip.appr .ck{background:rgba(255,255,255,.82);color:#3A4560}
 .cchip .nm{flex:1 1 auto;min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
   /* 칸이 좁아도 배지가 여러 줄로 자라지 않게 두 줄에서 자른다(전체 이름은 title 툴팁으로) */
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1808,26 +1812,26 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
   .ccell .cc-sum{display:none}
 }
 
-/* 목록 보기 — 좁은 화면은 한 콘텐츠를 두 줄로 접는다
-   (1줄: 플랫폼·상태 배지 · 이름 · 누적 수익 / 2줄: 제안·출시·단가·판매 · 바로 쓰기 버튼) */
-@media (max-width:720px){
+/* 목록 보기 — 좁은 화면은 한 콘텐츠를 세 줄로 접는다(아이패드 세로 폭까지)
+   (1줄: 플랫폼·상태 배지 · 누적 수익 / 2줄: 이름 · 바로 쓰기 버튼 / 3줄: 제안·승인·출시 · 단가·판매) */
+@media (max-width:980px){
   .clist{display:grid;gap:6px;border:0;background:transparent;overflow:visible}
   .clhead{display:none}
   .clitem{background:var(--paper2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  /* 배포용 목록과 같은 3줄 — 1줄 플랫폼·상태·누적 수익 / 2줄 이름·버튼 / 3줄 제안·출시·단가·판매 */
+  /* 배포용 목록과 같은 3줄 — 1줄 플랫폼·상태·누적 수익 / 2줄 이름·버튼 / 3줄 제안·승인·출시·단가·판매 */
   .clrow{grid-template-columns:auto auto minmax(0,1fr) auto;
-         grid-template-areas:"plat stat rev rev" "name name name acts" "sub rel sale sale";
+         grid-template-areas:"plat stat rev rev" "name name name acts" "sub appr rel sale";
          padding:8px 10px;gap:3px 6px;border-top:0}
   .clitem:first-child .clrow{border-top:0}
   .cl-plat{grid-area:plat}
   .cl-stat{grid-area:stat}
   .cl-name{grid-area:name}
   .cl-d.sub{grid-area:sub}
+  .cl-d.appr{grid-area:appr}
   .cl-d.rel{grid-area:rel}
   .cl-sale{grid-area:sale;flex-direction:row;align-items:baseline;gap:4px}
   .cl-money{grid-area:rev}
   .cl-acts{grid-area:acts}
-  .cl-nm{font-size:12.5px}
   .cl-k{position:static;width:auto;height:auto;margin:0 3px 0 0;overflow:visible;clip:auto;font-size:9.5px;font-weight:800;letter-spacing:.2px;color:#9FB2CD}
   .cl-money .cl-k{display:none}
   .cl-plat,.cl-stat{font-size:9.5px;padding:1px 6px}
@@ -1836,11 +1840,16 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
   .cl-sale small{font-size:9.5px}
   .cl-money b{font-size:13px}
   .cl-acts{gap:2px}
+  .cl-nm{font-size:12.5px}
+  .cl-k{margin-right:4px}
+  .cldetail{padding:0 10px 8px}
+}
+@media (max-width:720px){
+  /* 폰 폭 — 세 날짜가 한 줄에 다 들어가지 않으니 두 줄로 나눠 적는다 */
+  .clrow{grid-template-areas:"plat stat rev rev" "name name name acts" "sub sub appr appr" "rel rel sale sale"}
   .cl-btn{padding:2px 4px;font-size:10px;border-radius:6px}
   .cl-btn .cnt{font-size:9px;margin-left:1px}
   .cl-ico{padding:3px 1px;font-size:11px}
-  .cl-k{margin-right:4px}
-  .cldetail{padding:0 10px 8px}
 }
 
 @media print{
@@ -2828,7 +2837,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
         <li><b>카드</b> — <b>작업·자기개발·일정·여가 시간</b> 열은 카드로 적어요. <b>작업·자기개발·일정</b> 카드는 위줄에서 상태와 분류(플랫폼·카테고리·일정 분류)를 고르고, <b>여가 시간</b> 카드는 상태 없이 분류만 골라요. 제목 아래 <b>상세 내역</b>에 여러 줄로 메모해요. 분류 목록은 카드의 <b>＋ 플랫폼/카테고리/분류 관리</b>나 카테고리 관리에서 직접 추가·이름 바꾸기·삭제할 수 있어요. 카드 위쪽 <b>⋮⋮</b>를 끌면 같은 열 안에서 카드 순서를 위아래로 바꿀 수 있어요(PC는 바로, 터치는 잠깐 꾹 누른 뒤).</li>
         <li><b>주간</b> — 일간에서 칠하고 적은 내용이 그대로 모이고, 주간에서 고쳐도 일간에 바로 반영돼요. 주간 화면 위쪽 형광펜도 그대로 쓸 수 있어요(PC 0.15초 · 터치 0.18초 꾹). 주간 위쪽 <b>할 일</b> 탭은 상태·분류 태그·제목·상세 내역이 붙은 카드로(끌어서 날짜 이동, 같은 날 안에서는 끌어 순서 바꾸기, 맨 아래 <b>작/일/자</b>로 분류 골라 빠른 추가), <b>건강</b> 탭은 식단을 시간·시간대와 내용 카드로, <b>여가시간</b> 탭은 카테고리 배지·제목·상세 내역 카드로 모아 보여 줘요.</li>
         <li><b>소비일지</b> — 콘텐츠 탭과 같은 모양으로 정리했어요. 맨 위 왼쪽에 <b>소비일지</b>와 전체 건수, 오른쪽에 <b>🏷️ 분류 관리</b>·<b>＋ 추가</b>가 있고, 누르면 <b>＋ 추가</b>가 날짜·구분(지출/수입)·분류·시간·구매내역·금액·상세 내역을 적는 창을 엽니다(수정도 같은 창). 그 아래 <b>총 지출·총 수입·잔액</b> 카드 3칸은 고른 달과 필터에 맞춰 다시 계산되고, <b>분류(전체·수입·지출)</b>와 <b>세부 분류</b>·<b>정렬(최신순·날짜순·높은금액순)</b> 칩으로 걸러 볼 수 있어요. <b>세부 분류</b>는 <b>지출·수입 두 줄</b>로 나뉘어 있고, 각 줄의 <i>전체</i>는 그 구분 전체, 옆 칩들은 그 구분의 분류예요. 본문은 <b>2단</b>이라 왼쪽 <b>상세 내역</b> 카드 옆에 <b>분류별 모아보기</b> 카드가 있고(좁은 화면은 아래로 쌓임), 이 카드가 그 달 전체의 분류별 금액을 <b>색 점 · 분류명 · 금액 · 진행 막대바 · N건 · N%</b>로 모아 보여 줘요(막대와 %는 그 달 지출 합계 기준, 수입은 막대 없이 금액·건수만 아래에). 분류를 누르면 그 분류로 바로 걸러지고(세부 칩을 고르면 지출·수입 구분도 함께 맞춰져요). 왼쪽 카드 맨 위 <b>‹ 2026년 11월 › 이번 달</b>로 달을 옮기고 오른쪽에 <b>N건</b>, 아래에 상세 내역 목록이 <b>날짜 · 카테고리 · 시간 · 내역 · 금액 · 구분</b> 순으로 놓이며 행을 누르면 수정, <b>✎</b>·<b>✕</b>로 수정·삭제, 맨 아래에 합계 줄이 있어요. 일간 소비일지 열과 주간 소비일지 탭은 한 건을 <b>1줄 분류·수입/지출 · 2줄 시간·내역·금액 · 3줄 상세 내역</b> 카드로 보여 줘요. 한 달 지출(−)과 수입(+)을 달력으로 모아 보는 <b>소비일지 달력</b>은 <b>월간</b> 탭의 <b>소비일지</b> 색인에 있어요 — 날짜 숫자 오른쪽 위에 그날 하루 총액(−지출, +수입)이 알약으로 붙고, 칸 안에 그날 내역이 <b>분류 · 내역 · 금액</b>으로 전부 나오며(내역이 많으면 칸이 자동으로 높아짐), 날짜 칸을 누르면 그날 일간으로 넘어가요.</li>
-        <li><b>콘텐츠</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일</b>과 <b>출시일</b>을 따로 적고(둘 중 하나만 적어도 저장돼요), 목록에는 제안일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 날짜·단가·판매 세 줄로 접혀요). <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 콘텐츠 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 콘텐츠에 이미 수익이 난 콘텐츠(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 콘텐츠를 바로 열 수 있어요.</li>
+        <li><b>콘텐츠</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일 · 승인일 · 출시일</b>을 따로 적고(필요한 날짜만 적어도 저장돼요), 목록에는 제안일·승인일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·승인일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 세 날짜·단가·판매 세 줄로 접혀요). 콘텐츠 유형은 <b>이모티콘 · 미니티콘</b> 가운데 고르고(미니티콘은 목록 이름 앞에 작은 이름표가 붙어요), <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 승인일은 <b>승인</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 콘텐츠 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 콘텐츠에 이미 수익이 난 콘텐츠(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 콘텐츠를 바로 열 수 있어요.</li>
         <li><b>정산</b> — 플랫폼 수수료와 세금을 떼고 건당·월에 얼마 남는지 계산해요. 맨 위 카드에서 플랫폼(<b>스마트스토어 · 카카오 이모티콘 · 네이버 OGQ · 릿툰 커미션 · 크라우드픽 · 직접 입력</b>)을 고르고 판매가·원가·배송비(<b>디지털 상품</b>이면 0원)·월 판매량·세금을 적으면, 오른쪽 <b>건당 정산</b>에 수수료와 세금이 한 줄씩 빠지고 <b>실수령·순수익</b>과 비중 막대가 바로 나와요(맨 위 4칸은 월 합계). <b>수수료율</b>은 공개 자료로 확인한 기준값이 들어 있고 % 칸에서 직접 고치면 그 플랫폼에 그대로 저장돼요(<b>수수료 기본값</b> 버튼으로 되돌리기). 아래 <b>목표 역산</b>은 목표 월 순수익을 넣으면 몇 건 팔아야 하는지와 하루 평균·예상 매출을 보여 주고, <b>비교</b>는 <b>＋ 이 조건 담기</b>로 담은 조건을 나란히 보여 줘요(담은 조건은 저장돼 다른 기기와도 이어져요). 맨 아래 <b>수수료 기준과 출처</b>를 펼치면 어느 자료로 잡은 값인지 확인할 수 있어요.</li>
         <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). <b>연간</b>에는 그 해 월간에 적은 바·마커가 그 달 칸에 작은 칩으로 겹쳐 보이고, <b>칩을 누르면 그 달 월간으로 넘어가</b> 날짜를 바로 고칠 수 있어요. 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 이름을 누르면 <b>이름 바꾸기 · 순서 바꾸기(▲▼) · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(상위 항목은 자식과 한 덩어리로, 자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
         <li><b>일간 열</b> — <b>건강</b>은 위에서부터 몸무게 → 오늘의 한 줄 → 식단(시간·시간대·내용, 여러 줄 가능)을 적고, 아래 트래커 한 칸에 물·약·에너지·장건강(안감·정상·딱딱함·설사·혈변 중 하나, 누르면 선택·다시 누르면 해제)·기분(5단계)을 모아 둡니다. <b>작업·자기개발·일정·여가 시간</b>은 분류·상세 내역이 붙은 카드로 적어요(작업·자기개발·일정은 앞의 실행 여부 버튼으로 완료 상태도 남겨요). <b>소비일지</b>는 맨 위에 오늘 지출·오늘 수입과 이번 달 지출·수입 합계를 두고, 그 아래에서 수입/지출을 골라 시간·분류·내용·금액·상세 내역을 적어요. 기분 이모지는 월간 달력에도 표시됩니다.</li>
@@ -2883,10 +2892,12 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
     <div class="dlg-body entry-form">
       <label class="f"><span>플랫폼</span><select id="cPlatform" aria-label="플랫폼"></select></label>
       <label class="f"><span>콘텐츠명</span><input id="cName" maxlength="60" placeholder="예: 파랑햄스터 하다 세트" aria-label="콘텐츠명"></label>
+      <label class="f"><span>콘텐츠 유형</span><select id="cType" aria-label="콘텐츠 유형"><option value="이모티콘">이모티콘</option><option value="미니티콘">미니티콘</option></select></label>
       <label class="f"><span>진행 상태</span><select id="cStatus" aria-label="진행 상태"></select></label>
       <label class="f"><span>제안일</span><input type="date" id="cSubmit" aria-label="제안일"></label>
+      <label class="f"><span>승인일</span><input type="date" id="cApprove" aria-label="승인일"></label>
       <label class="f"><span>출시일</span><input type="date" id="cRelease" aria-label="출시일"></label>
-      <p class="cfine">제안일과 출시일은 따로 적어요. 둘 중 하나만 적어도 저장돼요.</p>
+      <p class="cfine">제안일 · 승인일 · 출시일은 따로 적어요. 필요한 날짜만 적어도 저장돼요.</p>
       <label class="f"><span>단가 (원)</span><input id="cPrice" inputmode="numeric" placeholder="0" aria-label="단가"></label>
       <p class="cfine money" id="cMoney">단가를 넣으면 수익이 <b>단가 × 판매 건수</b>로 자동 계산돼요.</p>
       <label class="f"><span>링크</span><input id="cUrl" inputmode="url" maxlength="300" placeholder="https:// (선택)" aria-label="링크 URL"></label>
@@ -2987,16 +2998,145 @@ var DEF_CONTENT_PLATFORMS = [
   {name:"네이버 OGQ", color:"#B9E3CE"},
   {name:"LINE",      color:"#CFE8A6"},
   {name:"스마트스토어", color:"#B8DDF2"},
-  {name:"크라우드픽",   color:"#CBB9EF"},
   {name:"기타",      color:"#DAD8D2"}
 ];
 var DEF_CONTENT_STATUSES = [
   {name:"기획",   color:"#EDE7DA"},
   {name:"제작중", color:"#FBC79C"},
   {name:"심사중", color:"#CBB9EF"},
+  {name:"승인",   color:"#CFE8A6"},
+  {name:"미승인", color:"#FAC9D6"},
   {name:"판매중", color:"#A9DCC4"},
-  {name:"보류",   color:"#DAD8D2"}
+  {name:"판매중지", color:"#DAD8D2"},
+  {name:"보류",   color:"#E3C7F2"}
 ];
+/* ---------- 콘텐츠 탭 2026-12-12 — 노션 '이모티콘 캘린더' 37건 ----------
+   사용자가 노션 표(카카오 · OGQ · LINE 37건)를 기준 자료로 주고, 날짜를
+   제안일 · 승인일 · 출시일 세 가지로 나눠 달라고 했다. 크라우드픽은 따로 관리하므로 콘텐츠 탭에서 뺀다.
+   [플랫폼, 콘텐츠명, 상태, 제안일, 승인일, 출시일, 유형] */
+var NOTION_CONTENTS_1212 = [
+  ["카카오톡", "파랑 햄스터 - 일상", "미승인", "2026-03-19", "2026-03-26", "", "이모티콘"],
+  ["카카오톡", "파랑 햄스터 - 다이어트", "미승인", "2026-03-26", "2026-04-02", "", "이모티콘"],
+  ["카카오톡", "오오리", "미승인", "2026-04-02", "2026-04-16", "", "이모티콘"],
+  ["카카오톡", "브로콜리", "미승인", "2026-04-11", "2026-04-23", "", "이모티콘"],
+  ["카카오톡", "해저탐험 222", "미승인", "2026-04-11", "2026-04-23", "", "미니티콘"],
+  ["네이버 OGQ", "파랑 햄스터 2 - 일상", "판매중지", "2026-04-15", "2026-04-21", "2026-04-21", "이모티콘"],
+  ["네이버 OGQ", "파랑 햄스터 2 - 독서", "판매중", "2026-04-15", "2026-04-21", "2026-04-21", "이모티콘"],
+  ["카카오톡", "파랑 햄스터 2 - 일상", "미승인", "2026-04-16", "2026-04-30", "", "이모티콘"],
+  ["카카오톡", "당근", "미승인", "2026-04-16", "2026-04-30", "", "이모티콘"],
+  ["카카오톡", "브로콜리 (수정)", "미승인", "2026-04-25", "2026-05-14", "", "이모티콘"],
+  ["LINE", "파랑 팸스터 2 - 일상", "판매중", "2026-04-25", "2026-04-27", "2026-04-27", "이모티콘"],
+  ["네이버 OGQ", "파랑 햄스터 2 - 일상", "판매중", "2026-04-27", "2026-05-08", "2026-05-08", "이모티콘"],
+  ["카카오톡", "오오리 (수정)", "미승인", "2026-04-27", "2026-05-14", "", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 핑쿠", "미승인", "2026-04-28", "2026-05-08", "", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 그린", "미승인", "2026-04-28", "2026-05-08", "", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 보라", "미승인", "2026-04-28", "2026-05-08", "", "이모티콘"],
+  ["카카오톡", "고봉밥 - 쩝쩝어휘", "미승인", "2026-04-29", "2026-05-14", "", "이모티콘"],
+  ["카카오톡", "파랑 햄스터 2 - 일상 (수정)", "미승인", "2026-04-30", "2026-05-14", "", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 핑쿠 (수정)", "판매중", "2026-05-08", "2026-05-11", "2026-05-11", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 그린 (수정)", "판매중", "2026-05-08", "2026-05-11", "2026-05-11", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 리본 보라 (수정)", "미승인", "2026-05-08", "2026-05-11", "", "이모티콘"],
+  ["LINE", "파랑햄스터 2 : 한국어 & 일본어", "판매중", "2026-05-09", "2026-05-12", "2026-05-12", "이모티콘"],
+  ["LINE", "파랑햄스터 2 이모지", "판매중", "2026-05-10", "2026-05-12", "2026-05-12", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 네잎 클로버", "판매중", "2026-06-23", "2026-07-07", "2026-07-07", "이모티콘"],
+  ["네이버 OGQ", "블로그 리뷰 - 토마토", "판매중", "2026-06-24", "2026-07-07", "2026-07-07", "이모티콘"],
+  ["카카오톡", "파랑햄스터 2 날씨요정", "미승인", "2026-07-14", "2026-07-23", "", "이모티콘"],
+  ["네이버 OGQ", "파랑햄스터 2 - 블로구하다", "판매중", "2026-08-11", "2026-09-01", "2026-09-01", "이모티콘"],
+  ["네이버 OGQ", "파랑햄스터 2 다이어트하다", "판매중", "2026-08-13", "2026-09-17", "2026-09-17", "이모티콘"],
+  ["네이버 OGQ", "공룡 쿠키", "판매중", "2026-09-16", "2026-10-07", "2026-10-07", "이모티콘"],
+  ["네이버 OGQ", "파스텔 공룡", "판매중", "2026-09-16", "2026-10-07", "2026-10-07", "이모티콘"],
+  ["네이버 OGQ", "파랑햄스터 2 - 날씨요정", "판매중", "2026-09-19", "2026-10-13", "2026-10-13", "이모티콘"],
+  ["네이버 OGQ", "파랑햄스터 2 - 종합병원", "판매중", "2026-09-19", "2026-10-13", "2026-10-13", "이모티콘"],
+  ["네이버 OGQ", "심플 다이어트 기록 - 연두", "판매중", "2026-10-14", "2026-11-03", "2026-11-03", "이모티콘"],
+  ["네이버 OGQ", "심플 다이어트 기록 - 분홍", "판매중", "2026-10-14", "2026-11-03", "2026-11-03", "이모티콘"],
+  ["카카오톡", "파랑햄스터 하다 2 - 일상 2", "승인", "2026-11-19", "2026-12-03", "", "이모티콘"],
+  ["카카오톡", "브로콜리 3", "미승인", "2026-11-26", "2026-12-10", "", "이모티콘"],
+  ["카카오톡", "고봉밥 2", "심사중", "2026-12-03", "", "", "이모티콘"]
+];
+var contentsPatched=false;   /* 이번에 37건을 깔았는지 — 시작할 때 바로 저장해 두려고 */
+function cNameKey(v){
+  return String(v==null?"":v).toLowerCase().replace(/[\s(){}\[\]·\-_:,&!?.\/'"+~]/g,"");
+}
+/* 두 이름이 얼마나 닮았는지(0~1) — 띄어쓰기·기호를 지운 두 글자 조각이 겹치는 비율 */
+function cSimScore(a,b){
+  var x=cNameKey(a), y=cNameKey(b), i, k, n=0, m=0, s={}, t={};
+  if(!x || !y) return 0;
+  for(i=0;i<x.length-1;i++) s[x.substr(i,2)]=1;
+  for(i=0;i<y.length-1;i++) t[y.substr(i,2)]=1;
+  for(k in s){ n++; if(t[k]) m++; }
+  for(k in t){ if(!s[k]) n++; }
+  return n ? m/n : 0;
+}
+/* 이미 쓰던 기기의 콘텐츠를 노션 37건으로 한 번 맞춘다.
+   저장된 수익 내역·단가·링크·메모는 지우지 않고, 같은 콘텐츠(플랫폼 + 제안일 + 이름)를 짝지어
+   날짜·상태·이름만 새 값으로 바꾼다. 짝이 없는 새 항목만 덧붙이고, 짝이 없던 예전 항목은
+   크라우드픽만 빼고 그대로 남긴다(치지직·릿툰처럼 다른 채널의 수익 기록이 사라지지 않게). */
+function cNotionPatch(s){
+  if(s.contentsSeed) return s;
+  var i, j, k, items=[], old=(Array.isArray(s.contents)?s.contents:[]).slice();
+  for(i=0;i<NOTION_CONTENTS_1212.length;i++){
+    var r=NOTION_CONTENTS_1212[i];
+    items.push({p:r[0], n:r[1], st:r[2], sub:r[3], apr:r[4], rel:r[5], ty:r[6]});
+  }
+  var usedN={}, usedO={}, pairs={};
+  function pick(pred){
+    for(var a=0;a<items.length;a++){
+      if(usedN[a]) continue;
+      var best=-1, bs=-1;
+      for(var b=0;b<old.length;b++){
+        if(usedO[b] || String(old[b].platform||"")!==items[a].p) continue;
+        if(!pred(items[a], old[b])) continue;
+        var sc=cSimScore(old[b].name, items[a].n);
+        if(sc>bs){ bs=sc; best=b; }
+      }
+      if(best>=0){ usedN[a]=1; usedO[best]=1; pairs[a]=old[best]; }
+    }
+  }
+  pick(function(it,o){ return it.sub && String(o.submitDate||"")===it.sub && cNameKey(o.name)===cNameKey(it.n); });
+  pick(function(it,o){ return it.sub && String(o.submitDate||"")===it.sub; });
+  pick(function(it,o){ return cNameKey(o.name)===cNameKey(it.n); });
+  var out=[], seen={};
+  for(i=0;i<items.length;i++){
+    var x=items[i], y=pairs[i]||null, id=y?String(y.id||""):"";
+    if(!id || seen[id]) id="c"+uid();
+    seen[id]=1;
+    out.push({
+      id:id, platform:x.p, name:x.n, status:x.st, type:x.ty,
+      submitDate:x.sub, approveDate:x.apr, releaseDate:x.rel, date:x.sub||x.rel,
+      price: y ? (Math.round(Number(y.price))||0) : 0,
+      url: y ? String(y.url||"").slice(0,300) : "",
+      memo: y ? String(y.memo||"").slice(0,500) : "",
+      ts: y ? (Number(y.ts)||Date.now()) : Date.now(),
+      sales: (y && Array.isArray(y.sales)) ? y.sales : []
+    });
+  }
+  for(j=0;j<old.length;j++){
+    if(usedO[j]) continue;
+    y=old[j];
+    if(String(y.platform||"")==="크라우드픽") continue;   /* 콘텐츠 탭에서 뺀 플랫폼 */
+    if(!y.id || seen[y.id]) continue;
+    seen[y.id]=1; out.push(y);
+  }
+  s.contents=out;
+  if(Array.isArray(s.contentPlatforms))
+    s.contentPlatforms=s.contentPlatforms.filter(function(p){ return String(p.name||"")!=="크라우드픽"; });
+  /* 노션 상태 가운데 이 기기 목록에 없는 것만 한 번 더해 둔다(심사중 → 승인 → 미승인 → 판매중 → 판매중지 차례) */
+  var want=[["승인","#CFE8A6","심사중"],["미승인","#FAC9D6","승인"],["판매중지","#DAD8D2","판매중"]];
+  if(!Array.isArray(s.contentStatuses)) s.contentStatuses=[];
+  for(i=0;i<want.length;i++){
+    var has=false, at=-1;
+    for(k=0;k<s.contentStatuses.length;k++){
+      if(String(s.contentStatuses[k].name||"")===want[i][0]) has=true;
+      if(String(s.contentStatuses[k].name||"")===want[i][2]) at=k;
+    }
+    if(has) continue;
+    var add={id:"cs"+uid().slice(-6), name:want[i][0], color:want[i][1]};
+    if(at>=0) s.contentStatuses.splice(at+1,0,add); else s.contentStatuses.push(add);
+  }
+  s.contentsSeed=true;
+  contentsPatched=true;
+  return s;
+}
 /* 정산 탭 — 플랫폼 6종과 수수료 기본값.
    2026년 11월 공개 자료(스마트스토어 고객센터 · OGQ 마켓 약관 · 크라우드픽 작가 가이드)로 확인한 값이고,
    화면에서 직접 고칠 수 있게 rates에 플랫폼별로 저장한다. 계산식은 calcFeeChain 참고. */
@@ -3188,7 +3328,7 @@ function blankState(){
 }
 function normalize(o){
   var s=blankState();
-  if(!o || typeof o!=="object") return s;
+  if(!o || typeof o!=="object"){ cNotionPatch(s); return s; }
 
   function cleanName(v,max){ return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||12); }
   function cleanColor(v){ return /^#[0-9a-fA-F]{6}$/.test(String(v||""))?String(v):""; }
@@ -3518,10 +3658,12 @@ function normalize(o){
          새 값이 없고 date만 있으면 상태를 보고 나눠 받는다.
          (판매중·출시 같은 상태면 출시일, 그 밖에는 제안일) */
       var csub=/^\d{4}-\d{2}-\d{2}$/.test(String(c.submitDate||"")) ? String(c.submitDate) : "";
+      var capr=/^\d{4}-\d{2}-\d{2}$/.test(String(c.approveDate||"")) ? String(c.approveDate) : "";
       var crel=/^\d{4}-\d{2}-\d{2}$/.test(String(c.releaseDate||"")) ? String(c.releaseDate) : "";
       if(!csub && !crel && cdate){
         if(/판매|출시/.test(stat)) crel=cdate; else csub=cdate;
       }
+      var cty=String(c.type||"").trim()==="미니티콘" ? "미니티콘" : "이모티콘";
       var price=Math.round(Number(c.price));
       if(!isFinite(price) || price<0) price=0;
       var url=String(c.url||"").trim().slice(0,300);
@@ -3551,8 +3693,8 @@ function normalize(o){
         });
       }
       s.contents.push({
-        id:cid, platform:plat, name:cname, status:stat,
-        submitDate:csub, releaseDate:crel, date:csub||crel,
+        id:cid, platform:plat, name:cname, status:stat, type:cty,
+        submitDate:csub, approveDate:capr, releaseDate:crel, date:csub||crel,
         price:price, url:url, memo:String(c.memo||"").slice(0,500),
         ts:Number(c.ts)||Date.now(), sales:sales
       });
@@ -3565,6 +3707,10 @@ function normalize(o){
      없던 문서(예전 기록)에는 기본 진행표를 한 번 깔고, 그 뒤로는 저장된 값을 그대로 잃지 않는다. */
   s.projectTimeline=ptNorm(o.projectTimeline);
 
+  /* 콘텐츠 탭 — 2026-12-12 노션 37건(제안일·승인일·출시일)으로 한 번 맞춘다 */
+  if(o.contentsSeed) s.contentsSeed=true;
+  cNotionPatch(s);
+
   s.savedAt = o.savedAt||null;
   return s;
 }
@@ -3575,7 +3721,8 @@ function loadState(){
     if(!raw) continue;
     try{ var o=JSON.parse(raw); if(o && typeof o==="object") return normalize(o); }catch(e){}
   }
-  return blankState();
+  /* 저장된 값이 없는 기기 — 콘텐츠 탭은 노션 37건으로 시작한다 */
+  return normalize(null);
 }
 
 var S = loadState();
@@ -6209,8 +6356,8 @@ function renderContentsCalendar(){
   var rows=contentRows();
   var byC={}, byS={}, dayRev={}, dayQty={}, seenN={}, dateN=0, revM=0;
   rows.forEach(function(c){
-    /* 날짜 칸에는 제안일과 출시일을 담는다 — 같은 날 둘 다면 배지 하나에 ‘제안·출시’로 합친다 */
-    [["submit",c.submitDate],["release",c.releaseDate]].forEach(function(pr){
+    /* 날짜 칸에는 제안일·승인일·출시일을 담는다 — 같은 날 둘이면 배지 하나에 ‘제안·승인’처럼 합친다 */
+    [["submit",c.submitDate],["approve",c.approveDate],["release",c.releaseDate]].forEach(function(pr){
       var d=String(pr[1]||"");
       if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || d.slice(0,7)!==curCalMon) return;
       var arr=byC[d]||(byC[d]=[]), hit=null;
@@ -6239,13 +6386,13 @@ function renderContentsCalendar(){
     var cs=byC[date]||[], ss=byS[date]||[];
     /* 출시 배지를 먼저, 그다음 이름순 — 배포용 캘린더와 같은 순서 */
     cs.sort(function(a,b){
-      var ar=a.kinds.indexOf("release")>=0?0:1, br=b.kinds.indexOf("release")>=0?0:1;
-      if(ar!==br) return ar-br;
+      var ar=Math.max.apply(null,a.kinds.map(cKindIdx)), br=Math.max.apply(null,b.kinds.map(cKindIdx));
+      if(ar!==br) return br-ar;
       return String(a.c.name).localeCompare(String(b.c.name),"ko");
     });
     var cls="mcell ccell"+(wd===0?" sun":wd===6?" sat":"")+(date===today?" today":"");
     var tip=[y+"년 "+m+"월 "+d+"일"];
-    if(cs.length) tip.push(cs.map(function(it){ return it.c.name+"("+it.kinds.map(function(k){ return k==="release"?"출시":"제안"; }).join("·")+")"; }).join(", "));
+    if(cs.length) tip.push(cs.map(function(it){ return it.c.name+"("+it.kinds.slice().sort(cKindSort).map(cKindLab).join("·")+")"; }).join(", "));
     if(ss.length) tip.push("수익: "+ss.map(function(x){ return x.c.name+" +"+fmtWon(saleAmount(x.c,x.s)); }).join(", "));
     var cell='<div class="'+cls+'" data-ccday="'+date+'" role="gridcell" aria-label="'+esc(tip.join(" / ")+' — 빈 곳을 누르면 이 날짜 제안일로 새 콘텐츠')+'" title="'+esc(tip.join(" · ")+' — 빈 곳을 누르면 이 날짜로 새 콘텐츠')+'">';
     cell+='<div class="mcell-head"><span class="dn">'+d+'</span>'
@@ -6256,9 +6403,10 @@ function renderContentsCalendar(){
       cell+='<div class="cc-chips">';
       cs.forEach(function(it){
         var c=it.c;
-        var isRel=it.kinds.indexOf("release")>=0;
-        var label=(isRel && it.kinds.indexOf("submit")>=0) ? "제안·출시" : (isRel?"출시":"제안");
-        cell+='<button class="cchip '+(isRel?"rel":"sub")+'" type="button" data-cedit="'+esc(c.id)+'" style="--c:'+cPlatColor(c.platform)+'" title="'+esc(label+" · "+(c.platform||"플랫폼 없음")+" · "+(c.status||"상태 없음")+" · "+c.name)+'">'
+        var kinds=it.kinds.slice().sort(cKindSort);
+        var label=kinds.map(cKindLab).join("·");
+        var cls=["sub","appr","rel"][Math.max.apply(null,kinds.map(cKindIdx))];
+        cell+='<button class="cchip '+cls+'" type="button" data-cedit="'+esc(c.id)+'" style="--c:'+cPlatColor(c.platform)+'" title="'+esc(label+" · "+(c.platform||"플랫폼 없음")+" · "+(c.status||"상태 없음")+" · "+c.name)+'">'
           +   '<span class="ck">'+label+'</span><span class="nm">'+esc(c.name)+'</span></button>';
       });
       cell+='</div>';
@@ -6283,6 +6431,10 @@ function renderContentsCalendar(){
 /* 제안일 · 출시일 — 둘 중 하나라도 있으면 두 칸을 함께 보여 준다.
    아직 없는 칸은 ‘—’로 두어 어느 쪽이 비었는지 카드에서 바로 보이게. */
 function cDayTxt(d){ return /^\d{4}-\d{2}-\d{2}$/.test(String(d||"")) ? esc(String(d).replace(/-/g,".")) : "—"; }
+/* 날짜 세 가지의 차례(제안 → 승인 → 출시) — 달력 배지의 이름과 색 단계를 정한다 */
+function cKindIdx(k){ return k==="release" ? 2 : (k==="approve" ? 1 : 0); }
+function cKindLab(k){ return ["제안","승인","출시"][cKindIdx(k)]; }
+function cKindSort(a,b){ return cKindIdx(a)-cKindIdx(b); }
 /* 수익 내역(날짜·건수·메모·금액) — 카드와 목록이 같은 줄을 함께 쓴다 */
 function contentSalesHTML(c){
   var sales=((c.sales||[]).slice()).sort(function(a,b){
@@ -6308,7 +6460,7 @@ function contentsEmptyHTML(nAll){
 }
 /* 목록 보기의 표 머리 — 좁은 화면에서는 감추고 행 안의 작은 이름표(.cl-k)가 대신한다 */
 function contentListHeadHTML(){
-  return '<div class="clhead" aria-hidden="true"><span>플랫폼</span><span>상태</span><span>콘텐츠</span><span>제안일</span><span>출시일</span><span>단가·판매</span><span>누적 수익</span><span class="h-acts">바로 쓰기</span></div>';
+  return '<div class="clhead" aria-hidden="true"><span>플랫폼</span><span>상태</span><span>콘텐츠</span><span>제안일</span><span>승인일</span><span>출시일</span><span>단가·판매</span><span>누적 수익</span><span class="h-acts">바로 쓰기</span></div>';
 }
 /* 목록 보기 한 줄 — 플랫폼·상태 배지 · 이름(+메모) · 제안일 · 출시일 · 단가·판매 건수 · 누적 수익(이번 달) · 바로 쓰는 버튼 */
 function contentRowHTML(c){
@@ -6324,8 +6476,9 @@ function contentRowHTML(c){
     + '<div class="clrow'+(open?" open":"")+'">'
     +   '<span class="cp-badge cl-plat'+(pIt?"":" orphan")+'" style="--c:'+(pIt?pIt.color:"#EDE7DA")+'" title="'+(pIt?"플랫폼":"목록에 없는 플랫폼")+'">'+esc(c.platform||"플랫폼 없음")+'</span>'
     +   '<span class="st-badge cl-stat'+(sIt?"":" orphan")+'" style="--c:'+(sIt?sIt.color:"#EDE7DA")+'" title="'+(sIt?"진행 상태":"목록에 없는 상태")+'">'+esc(c.status||"상태 없음")+'</span>'
-    +   '<div class="cl-name"><span class="cl-nm" title="'+esc(c.name)+'">'+esc(c.name)+'</span>'+memoLine+'</div>'
+    +   '<div class="cl-name"><span class="cl-nm" title="'+esc(c.name)+'">'+((c.type==="미니티콘")?'<i class="cl-tag">미니티콘</i>':'')+esc(c.name)+'</span>'+memoLine+'</div>'
     +   '<div class="cl-d sub'+(c.submitDate?"":" none")+'"><i class="cl-k">제안</i>'+cDayTxt(c.submitDate)+'</div>'
+    +   '<div class="cl-d appr'+(c.approveDate?"":" none")+'"><i class="cl-k">승인</i>'+cDayTxt(c.approveDate)+'</div>'
     +   '<div class="cl-d rel'+(c.releaseDate?"":" none")+'"><i class="cl-k">출시</i>'+cDayTxt(c.releaseDate)+'</div>'
     +   '<div class="cl-sale" title="'+(c.price>0?('단가 '+fmtWon(c.price)+' × 판매 '+t.qty+'건 = '+fmtWon(c.price*t.qty)):('단가 없음 · 판매 '+t.qty+'건'))+'"><i class="cl-k">단가</i><b'+(c.price>0?"":" class=\"none\"")+'>'+(c.price>0?fmtWon(c.price):"—")+'</b><small>'+((c.price>0&&t.qty>0)?"× ":"")+t.qty+'건</small></div>'
     +   '<div class="cl-money'+(t.rev>0?"":" zero")+'" title="누적 수익 '+fmtWon(t.rev)+(c.price>0&&t.qty?' · 단가 '+fmtWon(c.price)+' × '+t.qty+'건 = '+fmtWon(t.est):'')+'"><i class="cl-k">누적 수익</i><b>'+fmtWon(t.rev)+'</b>'
@@ -6397,7 +6550,9 @@ function openContentDlg(id, date){
   $("#cStatus").value=c?(c.status||""):(cStatNames()[0]||"");
   /* 달력의 빈 날짜 칸을 눌러 열면 그날을 제안일로 미리 채웁니다 */
   var pre=/^\d{4}-\d{2}-\d{2}$/.test(String(date||"")) ? String(date) : "";
+  var tyf=$("#cType"); if(tyf) tyf.value=(c && c.type==="미니티콘") ? "미니티콘" : "이모티콘";
   $("#cSubmit").value=c?(c.submitDate||""):pre;
+  $("#cApprove").value=c?(c.approveDate||""):"";
   $("#cRelease").value=c?(c.releaseDate||""):"";
   $("#cPrice").value=(c && c.price>0)?fmtNum(c.price):"";
   $("#cUrl").value=c?c.url:"";
@@ -6418,21 +6573,25 @@ function saveContent(){
   if(cStatNames().indexOf(st)<0 && !(c && st===(c.status||""))) st=cStatNames()[0]||"";
   var date=$("#cSubmit").value||"";
   if(date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) date="";
+  var aprDate=$("#cApprove").value||"";
+  if(aprDate && !/^\d{4}-\d{2}-\d{2}$/.test(aprDate)) aprDate="";
   var relDate=$("#cRelease").value||"";
   if(relDate && !/^\d{4}-\d{2}-\d{2}$/.test(relDate)) relDate="";
+  var tyEl=$("#cType");
+  var ctype=(tyEl && tyEl.value==="미니티콘") ? "미니티콘" : "이모티콘";
   var price=parseInt(digitsOnly($("#cPrice").value),10);
   if(!isFinite(price) || price<0) price=0;
   var url=$("#cUrl").value.trim().slice(0,300);
   if(url && !/^https?:\/\//i.test(url)) url="https://"+url.replace(/^\/+/, "");
   var memo=String($("#cMemo").value||"").slice(0,500);
   if(c){
-    c.platform=pf; c.name=name.slice(0,60); c.status=st;
-    c.submitDate=date; c.releaseDate=relDate; c.date=date||relDate;
+    c.platform=pf; c.name=name.slice(0,60); c.status=st; c.type=ctype;
+    c.submitDate=date; c.approveDate=aprDate; c.releaseDate=relDate; c.date=date||relDate;
     c.price=price; c.url=url; c.memo=memo;
     toast("콘텐츠를 수정했어요");
   }else{
-    contentsArr().push({id:uid(), platform:pf, name:name.slice(0,60), status:st,
-                        submitDate:date, releaseDate:relDate, date:date||relDate,
+    contentsArr().push({id:uid(), platform:pf, name:name.slice(0,60), status:st, type:ctype,
+                        submitDate:date, approveDate:aprDate, releaseDate:relDate, date:date||relDate,
                         price:price, url:url, memo:memo, ts:Date.now(), sales:[]});
     cFilter.platform="all"; cFilter.status="all";
     toast("콘텐츠를 등록했어요");
@@ -10836,9 +10995,9 @@ function init(){
   renderCalc();
   renderProject();
   /* 자격증 2·3회차 일정이 이번에 덧붙여졌거나 연간 정리가 있었다면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
-  if(ptCertPatched || ptEmoPatched || ptRollupChanged){
+  if(ptCertPatched || ptEmoPatched || ptRollupChanged || contentsPatched){
     try{ var craw=JSON.stringify(S); if(craw!==lsGet(KEY)) lsSet(KEY, craw); }catch(e){}
-    ptCertPatched=false; ptEmoPatched=false; ptRollupChanged=false;
+    ptCertPatched=false; ptEmoPatched=false; ptRollupChanged=false; contentsPatched=false;
   }
   setView("daily");
   renderNowLine();
