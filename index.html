@@ -2082,7 +2082,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .pt-name .pt-redit{flex:none;color:#B9C8DE;font-size:12px;line-height:1;padding:0 1px;opacity:.32;transition:opacity .15s}
 .pt-name:hover .pt-redit,.pt-name:focus-visible .pt-redit{opacity:1}
 .pt-track{grid-column:2 / -1;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-self:stretch;border-bottom:1px dotted #DFE8F6}
-.pt-cell{border-right:1px dotted #E9F0FA;min-width:0;position:relative}
+.pt-cell{border-right:1px dotted #E9F0FA;min-width:0}
 .pt-cell:last-child{border-right:0}
 .pt-cell:hover{background:#F7FAFF}
 .pt-cell.today{background:#F4F8FF}
@@ -2092,15 +2092,6 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
 .pt-bar:focus-visible,.pt-mk:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}
 .pt-mk{position:absolute;transform:translateX(-50%);border:0;border-radius:5px;padding:0 3px;display:flex;align-items:center;gap:2px;font:inherit;font-size:9px;font-weight:800;line-height:1;height:15px;white-space:nowrap;cursor:pointer;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.9)}
 .pt-mk .pt-mdot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
-/* 연간 — 그 해 월간에 적은 바·마커가 그 달 칸 아래에 작은 파스텔 칩으로 겹쳐 보인다 */
-.pt-chips{position:absolute;left:2px;right:2px;bottom:3px;display:flex;flex-direction:column;gap:2px;z-index:1}
-.pt-chip{border:0;border-radius:4px;height:13px;padding:0 4px;display:flex;align-items:center;align-self:flex-start;max-width:100%;min-width:0;font:inherit;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
-.pt-chip .pt-clab{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pt-chip:hover{filter:brightness(.955)}
-.pt-chip:focus-visible{outline:2px solid var(--accent-ring);outline-offset:1px}
-.pt-chip.more{background:#EAF0FA;color:#63779A;justify-content:center;font-size:9px;letter-spacing:0;padding:0 4px}
-@keyframes ptFlash{0%,55%{outline:3px solid rgba(52,84,140,.72);outline-offset:2px}100%{outline:3px solid rgba(52,84,140,0);outline-offset:2px}}
-.pt-flash{animation:ptFlash 1.7s ease}
 .pt-c-yellow{background:#fef08a;color:#8A6408}
 .pt-c-green{background:#d9f99d;color:#4B6B16}
 .pt-c-sky{background:#bae6fd;color:#1C5E80}
@@ -2130,7 +2121,6 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
   .pt-name{font-size:10.5px;padding:3px 4px 3px 6px}
   .pt-name .pt-redit{opacity:.5}
   .pt-hcell{font-size:9px}
-  .pt-chip{height:12px;font-size:8px}
   .pt-note{font-size:9.5px}
   .pt-note .tip{padding-left:0;border-left:0}
   .pt-colors button{width:30px;height:26px}
@@ -2802,7 +2792,6 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
         <p class="pt-note">
           <b id="ptSum">항목 0개</b>
           <span class="tip">빈 칸을 누르면 그 항목·날짜로 <b>바/마커</b>가 열리고, 바를 누르면 고치거나 지울 수 있어요. 항목 이름을 누르면 이름 바꾸기·<b>순서 바꾸기(▲▼)</b>·자식 항목 추가·삭제. 좁은 화면은 표를 좌우로 밀어 31일(12월)까지 봐요.</span>
-          <span class="tip"><b>연간</b>에는 그 해 <b>월간</b>에 칠한 바·마커가 그 달 칸에 작은 칩으로 겹쳐 보여요. 칩을 누르면 그 달 월간으로 넘어가 날짜를 바로 고칠 수 있어요.</span>
         </p>
       </section>
     </div>
@@ -2842,7 +2831,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;bac
         <li><b>소비일지</b> — 콘텐츠 탭과 같은 모양으로 정리했어요. 맨 위 왼쪽에 <b>소비일지</b>와 전체 건수, 오른쪽에 <b>🏷️ 분류 관리</b>·<b>＋ 추가</b>가 있고, 누르면 <b>＋ 추가</b>가 날짜·구분(지출/수입)·분류·시간·구매내역·금액·상세 내역을 적는 창을 엽니다(수정도 같은 창). 그 아래 <b>총 지출·총 수입·잔액</b> 카드 3칸은 고른 달과 필터에 맞춰 다시 계산되고, <b>분류(전체·수입·지출)</b>와 <b>세부 분류</b>·<b>정렬(최신순·날짜순·높은금액순)</b> 칩으로 걸러 볼 수 있어요. <b>세부 분류</b>는 <b>지출·수입 두 줄</b>로 나뉘어 있고, 각 줄의 <i>전체</i>는 그 구분 전체, 옆 칩들은 그 구분의 분류예요. 본문은 <b>2단</b>이라 왼쪽 <b>상세 내역</b> 카드 옆에 <b>분류별 모아보기</b> 카드가 있고(좁은 화면은 아래로 쌓임), 이 카드가 그 달 전체의 분류별 금액을 <b>색 점 · 분류명 · 금액 · 진행 막대바 · N건 · N%</b>로 모아 보여 줘요(막대와 %는 그 달 지출 합계 기준, 수입은 막대 없이 금액·건수만 아래에). 분류를 누르면 그 분류로 바로 걸러지고(세부 칩을 고르면 지출·수입 구분도 함께 맞춰져요). 왼쪽 카드 맨 위 <b>‹ 2026년 11월 › 이번 달</b>로 달을 옮기고 오른쪽에 <b>N건</b>, 아래에 상세 내역 목록이 <b>날짜 · 카테고리 · 시간 · 내역 · 금액 · 구분</b> 순으로 놓이며 행을 누르면 수정, <b>✎</b>·<b>✕</b>로 수정·삭제, 맨 아래에 합계 줄이 있어요. 일간 소비일지 열과 주간 소비일지 탭은 한 건을 <b>1줄 분류·수입/지출 · 2줄 시간·내역·금액 · 3줄 상세 내역</b> 카드로 보여 줘요. 한 달 지출(−)과 수입(+)을 달력으로 모아 보는 <b>소비일지 달력</b>은 <b>월간</b> 탭의 <b>소비일지</b> 색인에 있어요 — 날짜 숫자 오른쪽 위에 그날 하루 총액(−지출, +수입)이 알약으로 붙고, 칸 안에 그날 내역이 <b>분류 · 내역 · 금액</b>으로 전부 나오며(내역이 많으면 칸이 자동으로 높아짐), 날짜 칸을 누르면 그날 일간으로 넘어가요.</li>
         <li><b>콘텐츠</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일 · 승인일 · 출시일</b>을 따로 적고(필요한 날짜만 적어도 저장돼요), 목록에는 제안일·승인일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·승인일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 세 날짜·단가·판매 세 줄로 접혀요). 콘텐츠 유형은 <b>이모티콘 · 미니티콘</b> 가운데 고르고(미니티콘은 목록 이름 앞에 작은 이름표가 붙어요), <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 승인일은 <b>승인</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 콘텐츠 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 콘텐츠에 이미 수익이 난 콘텐츠(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 콘텐츠를 바로 열 수 있어요.</li>
         <li><b>정산</b> — 플랫폼 수수료와 세금을 떼고 건당·월에 얼마 남는지 계산해요. 맨 위 카드에서 플랫폼(<b>스마트스토어 · 카카오 이모티콘 · 네이버 OGQ · 릿툰 커미션 · 크라우드픽 · 직접 입력</b>)을 고르고 판매가·원가·배송비(<b>디지털 상품</b>이면 0원)·월 판매량·세금을 적으면, 오른쪽 <b>건당 정산</b>에 수수료와 세금이 한 줄씩 빠지고 <b>실수령·순수익</b>과 비중 막대가 바로 나와요(맨 위 4칸은 월 합계). <b>수수료율</b>은 공개 자료로 확인한 기준값이 들어 있고 % 칸에서 직접 고치면 그 플랫폼에 그대로 저장돼요(<b>수수료 기본값</b> 버튼으로 되돌리기). 아래 <b>목표 역산</b>은 목표 월 순수익을 넣으면 몇 건 팔아야 하는지와 하루 평균·예상 매출을 보여 주고, <b>비교</b>는 <b>＋ 이 조건 담기</b>로 담은 조건을 나란히 보여 줘요(담은 조건은 저장돼 다른 기기와도 이어져요). 맨 아래 <b>수수료 기준과 출처</b>를 펼치면 어느 자료로 잡은 값인지 확인할 수 있어요.</li>
-        <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). <b>연간</b>에는 그 해 월간에 적은 바·마커가 그 달 칸에 작은 칩으로 겹쳐 보이고, <b>칩을 누르면 그 달 월간으로 넘어가</b> 날짜를 바로 고칠 수 있어요. 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 이름을 누르면 <b>이름 바꾸기 · 순서 바꾸기(▲▼) · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(상위 항목은 자식과 한 덩어리로, 자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
+        <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 이름을 누르면 <b>이름 바꾸기 · 순서 바꾸기(▲▼) · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(상위 항목은 자식과 한 덩어리로, 자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
         <li><b>일간 열</b> — <b>건강</b>은 위에서부터 몸무게 → 오늘의 한 줄 → 식단(시간·시간대·내용, 여러 줄 가능)을 적고, 아래 트래커 한 칸에 물·약·에너지·장건강(안감·정상·딱딱함·설사·혈변 중 하나, 누르면 선택·다시 누르면 해제)·기분(5단계)을 모아 둡니다. <b>작업·자기개발·일정·여가 시간</b>은 분류·상세 내역이 붙은 카드로 적어요(작업·자기개발·일정은 앞의 실행 여부 버튼으로 완료 상태도 남겨요). <b>소비일지</b>는 맨 위에 오늘 지출·오늘 수입과 이번 달 지출·수입 합계를 두고, 그 아래에서 수입/지출을 골라 시간·분류·내용·금액·상세 내역을 적어요. 기분 이모지는 월간 달력에도 표시됩니다.</li>
         <li><b>피드백</b> — <b>작업·자기개발·일정·소비일지·여가 시간</b> 열 맨 아래 칸에 그날의 회고를 적어요. 날짜마다 따로 저장되고, 화면을 넓게 보면 건강 열과 같은 높이까지 채워집니다.</li>
         <li><b>월간</b> — 한 달을 달력 한 장으로 모아 봐요. 위 색인 탭(<b>전체 · 할일 · 자기개발 · 여가 · 소비일지</b>)으로 그 분류만 펼쳐 보거나 <b>소비일지 달력</b>으로 바꿔 보고, 아래 통계도 고른 탭에 맞춰 바뀌어요(<b>소비일지</b>는 이번 달 지출·수입·순합계와 분류별 지출 합계). 날짜를 누르면 그날 일간으로 바로 넘어가고, <b>이달의 목표</b>·<b>한 줄 리뷰</b>는 아래 통계와 함께 자동 저장돼요.</li>
@@ -3231,11 +3220,11 @@ var PT_DEF_ROWS = [
   ]}
 ];
 var PT_LANE_H = 22, PT_BAR_H = 17;   /* 한 줄 높이 · 바 높이(px) */
-var PT_CHIP_H = 15, PT_CHIP_MAX = 3;  /* 연간 칸에 겹쳐 보이는 월간 칩 — 한 줄 높이 · 그대로 보이는 칩 수 */
+var ptSplitRestored=false;            /* 7112a1c 되돌림으로 연간 항목을 되살렸는지 — 시작할 때 바로 저장해 두려고 */
 var KEY = "bgs.workroom.planner.v1";
 /* 한 번 덧붙이기 표시 — 저장된 값에 이미 들어 있으면 다시 깔지 않는다(스크립트 맨 앞에서 선언해야
    아래 ptNorm 이 처음 불릴 때 켜 둔 값이 나중에 덮이지 않는다) */
-var ptCertPatched=false, ptEmoPatched=false, ptRollupChanged=false;
+var ptCertPatched=false, ptEmoPatched=false;
 var BAK = "bgs.workroom.planner.v1.bak";
 var SLOTS = 144; // 10분 × 24시간
 
@@ -8652,54 +8641,45 @@ function ptEmoticonSubmitPatch(tl){
   return tl;
 }
 
-/* 월간 → 연간 자동 연동 정리 — 연간에만 따로 칠해 둔 바·마커 가운데
-   그 해 그 달 월간에 이미 같은 항목의 바·마커가 있는 것은 이제 그 달 칸에 자동으로 겹쳐 보이므로 걷어 낸다.
-   기간의 달이 하나라도 월간에 없으면(진짜 연간 기간 바) 그대로 남긴다.
-   annualRollupMigrated 가 true 가 되면 다시 돌지 않으므로, 그 뒤에 새로 칠한 연간 바는 지워지지 않는다. */
-function ptAnnualRollupMigrate(tl){
-  if(!tl || tl.annualRollupMigrated) return tl;
-  var cov={}, i, x, removed=[];
-  for(i=0;i<tl.items.length;i++){
-    x=tl.items[i];
-    if(x.scope!=="m") continue;
-    cov[x.row+"|"+String(x.period)]=1;
+/* 12-12 되돌림 — 7112a1c(월간 → 연간 자동 연동)가 한 번 걷어 냈던 연간 바·마커를 되살린다.
+   그 기능은 기본 진행표의 연간 항목 가운데 '기간의 모든 달이 이미 월간에 있는 것'과 2027-01 '1/1 오픈'을
+   지웠으므로, 그 기능이 한 번 돈 기기(annualRollupMigrated 가 남아 있는 기기)에서만 같은 기준으로 다시 붙인다.
+   그 기능이 월간에 만들어 둔 '1/1 오픈' 사본(pi_open_m_202701_1_1)은 함께 걷어 낸다.
+   annualSplitRestored 가 true 가 되면 다시 돌지 않으므로, 그 뒤에 사용자가 지운 항목은 되살아나지 않는다. */
+function ptRollupUnwind(tl, hadRollup){
+  if(!tl || !hadRollup || tl.annualSplitRestored) return tl;
+  var seed=ptSeed(), cov={}, back={}, seen={}, rows={}, i, x, j, m;
+  /* 기본 진행표 안에서 월간이 모든 달을 덮고 있던 연간 항목 = 그 기능이 걷어 갔을 수 있는 항목 */
+  for(i=0;i<seed.items.length;i++){
+    x=seed.items[i];
+    if(x.scope==="m") cov[x.row+"|"+x.period]=1;
   }
-  /* 2027-01 1/1 오픈 — 연간에만 있던 마커를 월간에도 남겨 그 달 칸에 겹쳐 보이게 한다 */
-  var openRow=null;
-  for(i=0;i<tl.rows.length;i++){ if(tl.rows[i].id==="p_open"){ openRow=tl.rows[i]; break; } }
-  if(openRow){
-    var hasM=false, hasY=false;
-    for(i=0;i<tl.items.length;i++){
-      x=tl.items[i];
-      if(x.row!==openRow.id) continue;
-      if(x.scope==="m" && x.period==="2027-01") hasM=true;
-      if(x.scope==="y" && x.period==="2027" && x.start<=1 && x.end>=1) hasY=true;
-    }
-    if(hasY && !hasM){
-      var nid="pi_open_m_202701_1_1", used=false;
-      for(i=0;i<tl.items.length;i++){ if(tl.items[i].id===nid){ used=true; break; } }
-      if(!used){
-        tl.items.push({id:nid, scope:"m", period:"2027-01", row:openRow.id,
-                       start:1, end:1, color:"sky", label:"1/1 오픈", dot:0});
-        cov[openRow.id+"|2027-01"]=1;
-      }
-    }
-  }
-  var keep=[];
-  for(i=0;i<tl.items.length;i++){
-    x=tl.items[i];
-    if(x.scope!=="y"){ keep.push(x); continue; }
+  for(i=0;i<seed.items.length;i++){
+    x=seed.items[i];
+    if(x.scope!=="y") continue;
     var full=true;
-    for(var m=x.start;m<=x.end;m++){
+    for(m=x.start;m<=x.end;m++){
       if(!cov[x.row+"|"+x.period+"-"+pad(m)]){ full=false; break; }
     }
-    if(full) removed.push(x); else keep.push(x);
+    if(full) back[x.id]=1;
   }
-  if(removed.length){
-    tl.items=keep;
-    ptRollupChanged=true;
+  /* 연간에만 있던 2027-01 '1/1 오픈' — 그 기능이 월간 사본을 만들어 두고 연간에서 걷어 갔다 */
+  back["pi_open_y_2027_1_1"]=1;
+  for(i=0;i<tl.rows.length;i++) rows[tl.rows[i].id]=1;
+  for(i=0;i<tl.items.length;i++) seen[tl.items[i].id]=1;
+  if(seen["pi_open_m_202701_1_1"]){
+    tl.items=tl.items.filter(function(y){ return y.id!=="pi_open_m_202701_1_1"; });
+    ptSplitRestored=true;
   }
-  tl.annualRollupMigrated=true;
+  for(i=0;i<seed.items.length;i++){
+    x=seed.items[i];
+    /* 그 항목이 가리키는 줄을 사용자가 지웠으면 되살리지 않는다 */
+    if(x.scope!=="y" || !back[x.id] || seen[x.id] || !rows[x.row]) continue;
+    tl.items.push({id:x.id, scope:x.scope, period:x.period, row:x.row,
+                   start:x.start, end:x.end, color:x.color, label:x.label||"", dot:x.dot?1:0});
+    seen[x.id]=1; ptSplitRestored=true;
+  }
+  tl.annualSplitRestored=true;
   return tl;
 }
 
@@ -8790,7 +8770,7 @@ function ptNorm(o){
   /* 한 번 덧붙이기 표시는 그대로 이어받아야, 사용자가 지운 항목이 다음에 다시 깔리지 않는다 */
   if(src && src.certScheduleSeeded) out.certScheduleSeeded=true;
   if(src && src.emoticonSubmitSeeded) out.emoticonSubmitSeeded=true;
-  if(src && src.annualRollupMigrated) out.annualRollupMigrated=true;
+  if(src && src.annualSplitRestored) out.annualSplitRestored=true;
   var byId={};
   function clean(v,max){ return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max); }
   if(src && Array.isArray(src.rows)){
@@ -8849,8 +8829,8 @@ function ptNorm(o){
   ptCertPatch(out);
   /* 이모티콘 플랫폼별 제안일도 한 번만 */
   ptEmoticonSubmitPatch(out);
-  /* 월간에 그대로 있는 연간 바·마커를 한 번만 걷어 낸다(월간 → 연간 자동 연동) */
-  ptAnnualRollupMigrate(out);
+  /* 7112a1c(월간 → 연간 자동 연동)가 걷어 냈던 연간 바·마커를 한 번 되살린다(그 기능이 돈 기기만) */
+  ptRollupUnwind(out, !!(src && src.annualRollupMigrated));
   return out;
 }
 
@@ -8992,74 +8972,6 @@ function ptLanes(items){
 function ptUnitText(u, isY, period){
   return isY ? (u+"월") : (String(period).slice(5,7)+"/"+pad(u));
 }
-
-/* ---------- 연간에 겹쳐 보이는 월간 ----------
-   연간(scope "y") 보기에서는 그 해에 적은 월간(scope "m") 바·마커를 달별로 모아
-   각 달 칸 아래에 작은 칩으로 겹쳐 보여 준다(월간 → 연간 자동 연동).
-   칩을 누르면 그 달 월간으로 넘어가 그 바·마커를 바로 고칠 수 있다. */
-function ptMonthlyOfYear(rowId, year){
-  var out={}, a=(S.projectTimeline&&S.projectTimeline.items)||[], i, x, p, m;
-  for(i=0;i<a.length;i++){
-    x=a[i];
-    if(x.row!==rowId || x.scope!=="m") continue;
-    p=String(x.period||"");
-    if(p.slice(0,4)!==String(year)) continue;
-    m=+p.slice(5,7);
-    if(!(m>=1 && m<=12)) continue;
-    if(!out[m]) out[m]=[];
-    out[m].push(x);
-  }
-  var count=0, rows=0;
-  for(var k in out){
-    if(!out.hasOwnProperty(k)) continue;
-    /* 그 달 안에서 시작일 순서로, 같은 날이면 긴 바를 위에 */
-    out[k].sort(function(a,b){ return a.start-b.start || (b.end-b.start)-(a.end-a.start); });
-    count+=out[k].length;
-    var shown=Math.min(out[k].length, PT_CHIP_MAX) + (out[k].length>PT_CHIP_MAX?1:0);
-    if(shown>rows) rows=shown;
-  }
-  return {byMonth:out, count:count, rows:rows};
-}
-/* 칩에 보이는 이름 — 이름이 없으면 날짜(1일 · 1~3)만 */
-function ptChipLabel(x){
-  if(x.label) return x.label;
-  return x.start===x.end ? (x.start+"일") : (x.start+"~"+x.end+"일");
-}
-function ptChipTitle(x, rowName, period){
-  var mm=(+String(period).slice(5,7));
-  var span = x.start===x.end ? (mm+"월 "+x.start+"일") : (mm+"월 "+x.start+"~"+x.end+"일");
-  return rowName+" · "+span+(x.label?" · "+x.label:"")+" — 눌러서 "+String(period).slice(0,4)+"년 "+mm+"월 월간으로";
-}
-/* 한 달 칸의 월간 항목 — PT_CHIP_MAX 개까지 그리고, 더 있으면 마지막을 ＋N 으로 */
-function ptChipsHTML(rowName, period, list){
-  var pills=Math.min(list.length, PT_CHIP_MAX), more=list.length-pills, s='<div class="pt-chips">';
-  for(var i=0;i<pills;i++){
-    var x=list[i];
-    s+='<button type="button" class="pt-chip pt-c-'+esc(x.color)+'" data-ptchip="'+esc(x.id)+'" data-ptjump="'+esc(period)+'"'
-      +' title="'+esc(ptChipTitle(x,rowName,period))+'" aria-label="'+esc(ptChipTitle(x,rowName,period))+'"'
-      +'><span class="pt-clab">'+esc(ptChipLabel(x))+'</span></button>';
-  }
-  if(more>0){
-    s+='<button type="button" class="pt-chip more" data-ptjump="'+esc(period)+'"'
-      +' title="'+esc(rowName+" · "+(+String(period).slice(5,7))+"월에 월간 항목 "+list.length+"개 — 눌러서 월간으로")+'"'
-      +' aria-label="'+esc(rowName+" · "+(+String(period).slice(5,7))+"월에 월간 항목 "+list.length+"개, 더 보기")+'">+'+more+'</button>';
-  }
-  return s+'</div>';
-}
-/* 연간의 월간 칩 → 그 해 그 달 월간으로 이동(그 항목이 있으면 잠깐 반짝여 알려 준다) */
-function ptJumpToMonth(period, itemId){
-  var p=String(period||""), y=p.slice(0,4), m=+p.slice(5,7);
-  if(!/^\d{4}-\d{2}$/.test(p) || !(m>=1 && m<=12)) return;
-  ptSetView("m", p);
-  toast(y+"년 "+m+"월 월간으로 넘어왔어요");
-  if(!itemId) return;
-  var el=null, all=$$("#ptGrid [data-ptitem]");
-  for(var i=0;i<all.length;i++){ if(all[i].dataset.ptitem===itemId){ el=all[i]; break; } }
-  if(!el) return;
-  el.classList.add("pt-flash");
-  setTimeout(function(){ if(el) el.classList.remove("pt-flash"); }, 1750);
-  try{ el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); }catch(e){}
-}
 function ptItemTitle(it, rowName){
   var v=ptViewState(), isY=v.scope==="y";
   var span = it.start===it.end ? ptUnitText(it.start,isY,v.period)
@@ -9115,26 +9027,19 @@ function renderProject(){
     h+='<div class="pt-hcell'+cls+'">'+(isY?(k+"월"):pad(k))+'</div>';
   }
 
-  var rows=ptOrderedRows(), barCount=0, projCount=0;
+  var rows=ptOrderedRows(), barCount=0;
   rows.forEach(function(r){
     var items=ptItemsFor(r.id, v.scope, v.period);
     barCount+=items.length;
-    /* 연간이면 그 해 월간에 적은 바·마커를 모아 그 달 칸에 겹쳐 보여 준다 */
-    var pp = isY ? ptMonthlyOfYear(r.id, y) : null;
-    if(pp) projCount+=pp.count;
     var lanes=ptLanes(items);
-    var projRows = pp ? pp.rows : 0;
-    var hh = isY
-      ? Math.max(28, (items.length ? lanes*PT_LANE_H+3 : 0) + (projRows ? projRows*PT_CHIP_H+5 : 0))
-      : 6+Math.max(1,lanes)*PT_LANE_H;
+    var hh=6+Math.max(1,lanes)*PT_LANE_H;
     h+='<div class="pt-name'+(r.parent?" child":" top")+'" data-ptrow="'+esc(r.id)+'" role="button" tabindex="0" title="이름 바꾸기 · 순서 바꾸기 · 자식 항목 추가 · 삭제">'
       +(r.parent?'<span class="pt-branch" aria-hidden="true">ㄴ</span>':'')
       +'<span class="pt-rname">'+esc(r.name)+'</span>'
       +'<span class="pt-redit" aria-hidden="true">⋯</span></div>';
     h+='<div class="pt-track" data-ptrow="'+esc(r.id)+'" style="height:'+hh+'px">';
     for(var c=1;c<=n;c++){
-      var inner = (projRows && pp.byMonth[c]) ? ptChipsHTML(r.name, y+"-"+pad(c), pp.byMonth[c]) : "";
-      h+='<div class="pt-cell'+(isToday(c)?" today":"")+'" data-ptrow="'+esc(r.id)+'" data-ptunit="'+c+'">'+inner+'</div>';
+      h+='<div class="pt-cell'+(isToday(c)?" today":"")+'" data-ptrow="'+esc(r.id)+'" data-ptunit="'+c+'"></div>';
     }
     items.forEach(function(it){
       var top=(3+it.lane*PT_LANE_H);
@@ -9166,12 +9071,9 @@ function renderProject(){
   var td=$("#ptToday");
   if(td) td.textContent = isY ? "올해" : "이번 달";
   var cnt=$("#ptCount");
-  if(cnt) cnt.textContent = isY && projCount
-    ? ("바·마커 "+barCount+"개 · 월간 "+projCount+"개")
-    : ("바·마커 "+barCount+"개");
+  if(cnt) cnt.textContent = "바·마커 "+barCount+"개";
   var sum=$("#ptSum");
-  if(sum) sum.textContent = "항목 "+rows.length+"개 · 바·마커 "+barCount+"개"
-    + (isY && projCount ? " · 월간에서 "+projCount+"개" : "");
+  if(sum) sum.textContent = "항목 "+rows.length+"개 · 바·마커 "+barCount+"개";
   var seg=$("#ptScopeSeg");
   if(seg) $$("button",seg).forEach(function(b){
     var on=b.dataset.ptscope===v.scope;
@@ -9435,9 +9337,6 @@ function bindProject(){
   var grid=$("#ptGrid");
   if(grid){
     grid.addEventListener("click", function(e){
-      /* 연간에 겹쳐 보이는 월간 칩 — 그 달 월간으로 넘어간다 */
-      var chip=e.target.closest("[data-ptjump]");
-      if(chip){ e.preventDefault(); ptJumpToMonth(chip.dataset.ptjump, chip.dataset.ptchip||""); return; }
       var bar=e.target.closest("[data-ptitem]");
       if(bar){ e.preventDefault(); ptOpenItem({id:bar.dataset.ptitem}); return; }
       var nm=e.target.closest(".pt-name");
@@ -10997,10 +10896,10 @@ function init(){
   renderContents();
   renderCalc();
   renderProject();
-  /* 자격증 2·3회차 일정이 이번에 덧붙여졌거나 연간 정리가 있었다면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
-  if(ptCertPatched || ptEmoPatched || ptRollupChanged || contentsPatched){
+  /* 자격증 2·3회차 일정이나 콘텐츠 37건 정리가 이번에 덧붙여졌으면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
+  if(ptCertPatched || ptEmoPatched || contentsPatched || ptSplitRestored){
     try{ var craw=JSON.stringify(S); if(craw!==lsGet(KEY)) lsSet(KEY, craw); }catch(e){}
-    ptCertPatched=false; ptEmoPatched=false; ptRollupChanged=false; contentsPatched=false;
+    ptCertPatched=false; ptEmoPatched=false; contentsPatched=false; ptSplitRestored=false;
   }
   setView("daily");
   renderNowLine();
