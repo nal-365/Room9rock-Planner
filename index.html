@@ -3234,7 +3234,7 @@ var ptSplitRestored=false;            /* 7112a1c 되돌림으로 연간 항목�
 var KEY = "bgs.workroom.planner.v1";
 /* 한 번 덧붙이기 표시 — 저장된 값에 이미 들어 있으면 다시 깔지 않는다(스크립트 맨 앞에서 선언해야
    아래 ptNorm 이 처음 불릴 때 켜 둔 값이 나중에 덮이지 않는다) */
-var ptCertPatched=false, ptEmoPatched=false;
+var ptCertCleared=false, ptEmoPatched=false;
 var BAK = "bgs.workroom.planner.v1.bak";
 var SLOTS = 144; // 10분 × 24시간
 
@@ -8541,27 +8541,6 @@ function ptColorOf(id){
 }
 function ptRowId(v){ return String(v==null?"":v).replace(/[^a-zA-Z0-9_-]/g,"").slice(0,24); }
 
-/* 2027 멀티미디어콘텐츠제작전문가 2·3회차 접수·필기 일정.
-   기본 진행표(ptSeed)와 이미 플래너를 쓰던 기기(ptCertPatch)가 같은 id 로 붙이도록 한 곳에 모아 둔다.
-   연간(월 단위)은 공부 기간 1~8월 살구 바 위에 회차 마커로, 월간(일 단위)은 실제 접수·시험 기간 바로 얹는다. */
-function ptCertSchedule(map, push){
-  function it(scope, period, s, e, color, label, dot){
-    push({id:"pi_cert_"+scope+"_"+String(period).replace("-","")+"_"+s+"_"+e,
-          scope:scope, period:String(period), row:map.cert, start:s, end:e,
-          color:color, label:label||"", dot:dot?1:0});
-  }
-  /* 연간 2027 — 회차별 마커 */
-  it("y","2027", 4, 4,"apricot","2회 접수",0);
-  it("y","2027", 5, 5,"apricot","2회 필기",0);
-  it("y","2027", 7, 7,"apricot","3회 접수",0);
-  it("y","2027", 8, 8,"apricot","3회 필기",0);
-  /* 월간 2027 — 접수·시험 기간 바 */
-  it("m","2027-04",12,15,"apricot","2회 접수",1);
-  it("m","2027-05", 7,26,"apricot","2회 필기",1);
-  it("m","2027-07",20,23,"apricot","3회 접수",1);
-  it("m","2027-08",13,31,"apricot","3회 필기",1);
-}
-
 /* 콘텐츠 탭의 '제안일'을 프로젝트 탭으로 옮긴 이모티콘 플랫폼별 제안일.
    콘텐츠 탭 플랫폼 색을 그대로 따르고(카카오 노랑 · OGQ 연두 · LINE 하늘 · 크라우드픽 라벤더),
    월간은 제안일 하루하루를 마커로, 연간은 제안이 몰린 달을 기간 바로 보여 준다. */
@@ -8612,25 +8591,6 @@ function ptEmoticonSubmitSchedule(map, push){
   it("crowd","y","2026", 6, 8,"lav","제안",0);
 }
 
-/* 이미 기본 진행표가 깔린 기기에는 자격증 2·3회차 일정을 한 번만 덧붙인다.
-   certScheduleSeeded 가 true 가 되면 다시 붙이지 않으므로, 사용자가 지운 항목이 되살아나지 않는다. */
-function ptCertPatch(tl){
-  if(!tl || tl.certScheduleSeeded){ return tl; }
-  var hasRow=false, i;
-  for(i=0;i<tl.rows.length;i++){ if(tl.rows[i].id==="p_cert"){ hasRow=true; break; } }
-  if(hasRow){
-    var seen={};
-    for(i=0;i<tl.items.length;i++) seen[tl.items[i].id]=1;
-    ptCertSchedule({cert:"p_cert"}, function(x){
-      if(seen[x.id]) return;
-      seen[x.id]=1; tl.items.push(x);
-    });
-  }
-  tl.certScheduleSeeded=true;
-  ptCertPatched=true;
-  return tl;
-}
-
 /* 이모티콘 플랫폼별 제안일 — 콘텐츠 탭 날짜를 프로젝트 탭에 한 번만 덧붙인다.
    emoticonSubmitSeeded 가 true 가 되면 다시 붙이지 않으므로, 사용자가 지운 마커가 되살아나지 않는다. */
 function ptEmoticonSubmitPatch(tl){
@@ -8648,6 +8608,23 @@ function ptEmoticonSubmitPatch(tl){
   });
   tl.emoticonSubmitSeeded=true;
   ptEmoPatched=true;
+  return tl;
+}
+
+/* 12-13 — 프로젝트 탭에 깔아 둔 멀티미디어콘텐츠제작전문가 2·3회차 접수·필기 일정을 걷어 낸다.
+   자격증은 따로 두지 않기로 해서(12-13 "빼버리자") 시험·접수 일정 여덟 개만 정확한 id 로 지우고,
+   'ㄴ 멀티미디어 자격증' 줄과 2027년 1~8월 공부 기간 바는 그대로 둔다. 사용자가 따로 칠한 바·마커는 건드리지 않는다.
+   certScheduleRemoved 가 true 가 되면 다시 돌지 않으므로, 그 뒤에 사용자가 칠한 일정은 남는다. */
+function ptCertUnpin(tl){
+  if(!tl || tl.certScheduleRemoved) return tl;
+  var gone={};
+  ["pi_cert_y_2027_4_4","pi_cert_y_2027_5_5","pi_cert_y_2027_7_7","pi_cert_y_2027_8_8",
+   "pi_cert_m_202704_12_15","pi_cert_m_202705_7_26","pi_cert_m_202707_20_23","pi_cert_m_202708_13_31"]
+    .forEach(function(id){ gone[id]=1; });
+  var before=tl.items.length;
+  tl.items=tl.items.filter(function(x){ return !gone[x.id]; });
+  if(tl.items.length!==before) ptCertCleared=true;   /* 지운 게 있으면 시작할 때 바로 저장해 두려고 */
+  tl.certScheduleRemoved=true;
   return tl;
 }
 
@@ -8738,8 +8715,6 @@ function ptSeed(){
   it("capafe","y","2027",5,5,"pink","신청",0);
   it("capafe","y","2027",7,7,"pink","참가",0);
   it("cert", "y","2027",1,8,"apricot","",0);
-  /* 자격증 2·3회차 접수·필기 — 아래 ptCertSchedule 목록 그대로 */
-  ptCertSchedule(map, function(x){ items.push(x); });
   /* 이모티콘 플랫폼별 제안일 — 아래 ptEmoticonSubmitSchedule 목록 그대로 */
   ptEmoticonSubmitSchedule(map, function(x){ items.push(x); });
   return {rows:rows, items:items};
@@ -8777,8 +8752,8 @@ function ptNorm(o){
   var out={rows:[], items:[], view:{scope:"m", period:ptNowPeriod()}, seeded:false};
   var src=(o && typeof o==="object") ? o : null;
   if(src && src.seeded) out.seeded=true;
-  /* 한 번 덧붙이기 표시는 그대로 이어받아야, 사용자가 지운 항목이 다음에 다시 깔리지 않는다 */
-  if(src && src.certScheduleSeeded) out.certScheduleSeeded=true;
+  /* 한 번 덧붙이기·걷어 내기 표시는 그대로 이어받아야, 사용자가 지운 항목이 다음에 다시 깔리지 않는다 */
+  if(src && src.certScheduleRemoved) out.certScheduleRemoved=true;
   if(src && src.emoticonSubmitSeeded) out.emoticonSubmitSeeded=true;
   if(src && src.annualSplitRestored) out.annualSplitRestored=true;
   var byId={};
@@ -8835,8 +8810,8 @@ function ptNorm(o){
     var sd=ptSeed();
     out.rows=sd.rows; out.items=sd.items; out.seeded=true;
   }
-  /* 예전에 플래너를 열어 기본 진행표가 이미 깔린 기기에도 자격증 2·3회차 일정을 한 번만 채워 넣는다 */
-  ptCertPatch(out);
+  /* 12-13 — 자격증 2·3회차 접수·필기 일정을 한 번 걷어 낸다(그 뒤로는 저장된 값 유지) */
+  ptCertUnpin(out);
   /* 이모티콘 플랫폼별 제안일도 한 번만 */
   ptEmoticonSubmitPatch(out);
   /* 7112a1c(월간 → 연간 자동 연동)가 걷어 냈던 연간 바·마커를 한 번 되살린다(그 기능이 돈 기기만) */
@@ -11124,10 +11099,10 @@ function init(){
   renderContents();
   renderCalc();
   renderProject();
-  /* 자격증 2·3회차 일정이나 콘텐츠 37건 정리가 이번에 덧붙여졌으면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
-  if(ptCertPatched || ptEmoPatched || contentsPatched || ptSplitRestored){
+  /* 자격증 2·3회차 일정이 이번에 걷혔거나 콘텐츠 37건 정리가 덧붙여졌으면 이 기기에 바로 저장해 둔다(저장 시각은 건드리지 않음) */
+  if(ptCertCleared || ptEmoPatched || contentsPatched || ptSplitRestored){
     try{ var craw=JSON.stringify(S); if(craw!==lsGet(KEY)) lsSet(KEY, craw); }catch(e){}
-    ptCertPatched=false; ptEmoPatched=false; contentsPatched=false; ptSplitRestored=false;
+    ptCertCleared=false; ptEmoPatched=false; contentsPatched=false; ptSplitRestored=false;
   }
   setView("daily");
   renderNowLine();
