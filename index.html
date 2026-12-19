@@ -2165,7 +2165,7 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
       <button class="tab" data-view="week" role="tab" aria-selected="false">주간</button>
       <button class="tab" data-view="month" role="tab" aria-selected="false">월간</button>
       <button class="tab" data-view="ledger" role="tab" aria-selected="false">소비일지</button>
-      <button class="tab" data-view="contents" role="tab" aria-selected="false">콘텐츠</button>
+      <button class="tab" data-view="contents" role="tab" aria-selected="false">이모티콘</button>
       <button class="tab" data-view="calc" role="tab" aria-selected="false">정산</button>
       <button class="tab" data-view="project" role="tab" aria-selected="false">프로젝트</button>
     </nav>
@@ -2578,16 +2578,16 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
   <section class="view" id="viewContents" hidden>
     <div class="cont-wrap">
       <div class="cont-head">
-        <div class="ttl"><b>콘텐츠</b></div>
+        <div class="ttl"><b>이모티콘</b></div>
         <div class="cont-tools">
-          <button class="btn ghost" id="cCatBtn" title="콘텐츠 플랫폼·상태를 추가·삭제·순서 바꾸기">🏷️ 분류 관리</button>
-          <button class="btn primary" id="cAddBtn">＋ 콘텐츠 추가</button>
+          <button class="btn ghost" id="cCatBtn" title="이모티콘 플랫폼·상태를 추가·삭제·순서 바꾸기">🏷️ 분류 관리</button>
+          <button class="btn primary" id="cAddBtn">＋ 이모티콘 추가</button>
         </div>
       </div>
 
       <div class="cont-sums">
         <div class="csum">
-          <span>전체 콘텐츠</span>
+          <span>전체 이모티콘</span>
           <b id="cNumAll">0</b>
           <em id="cStatLine">상태 없음</em>
         </div>
@@ -2604,7 +2604,7 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
       </div>
 
       <div class="cplat" id="cPlatBox">
-        <span class="lab" title="판매·출시 중인 콘텐츠에, 이미 수익이 난 콘텐츠(판매중지 등)도 함께 셉니다">플랫폼별 수익<small class="lab-sub">판매중·수익</small></span>
+        <span class="lab" title="판매·출시 중인 이모티콘에, 이미 수익이 난 이모티콘(판매중지 등)도 함께 셉니다">플랫폼별 수익<small class="lab-sub">판매중·수익</small></span>
         <div class="cplat-in" id="cPlatSum"></div>
       </div>
 
@@ -2615,7 +2615,7 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
       </div>
 
       <!-- 본문 카드 — 배포용 캘린더와 같은 배치: 왼쪽 보기 전환 · 가운데 달 이동 · 오른쪽 개수 -->
-      <section class="cboard" aria-label="콘텐츠 보기">
+      <section class="cboard" aria-label="이모티콘 보기">
         <div class="cboard-head">
           <div class="seg cseg-view" id="cViewSeg" role="group" aria-label="보기 전환">
             <button type="button" data-cview="cal" class="on" aria-pressed="true">달력</button>
@@ -2627,7 +2627,7 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
             <button type="button" class="mnav" id="ccNext" aria-label="다음 달">›</button>
             <button type="button" class="ctoday" id="ccToday">오늘</button>
           </div>
-          <span class="ccount" id="cCount">콘텐츠 0개</span>
+          <span class="ccount" id="cCount">이모티콘 0개</span>
         </div>
 
         <div class="clist" id="cList" hidden></div>
@@ -2638,10 +2638,10 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
             <div class="mdow" aria-hidden="true">
               <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span><span class="sun">일</span>
             </div>
-            <div class="mcells ccal-cells" id="ccCells" role="grid" aria-label="콘텐츠 월 달력"></div>
+            <div class="mcells ccal-cells" id="ccCells" role="grid" aria-label="이모티콘 월 달력"></div>
           </div>
           </div>
-          <p class="ccal-note"><b id="ccSub">이 달 콘텐츠 0개</b><span class="tip">칩을 누르면 수정 · <b>빈 날짜 칸</b>을 누르면 그날 제안일로 새 콘텐츠 · 초록 <b>+금액</b>을 누르면 그 수익 내역이 열려요.</span></p>
+          <p class="ccal-note"><b id="ccSub">이 달 이모티콘 0개</b><span class="tip">칩을 누르면 수정 · <b>빈 날짜 칸</b>을 누르면 그날 제안일로 새 이모티콘 · 초록 <b>+금액</b>을 누르면 그 수익 내역이 열려요.</span></p>
         </div>
       </section>
     </div>
@@ -2760,7 +2760,7 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
         <ul>
           <li><b>스마트스토어</b> — Npay 결제 수수료는 매출 등급별 1.947%(영세) · 2.563%(중소1) · 2.728%(중소2) · 3.003%(중소3) · 3.63%(일반)이고 2025-10-01 결제분부터 적용돼요(VAT 포함). 여기에 유입 경로별 판매수수료 3%(스마트스토어 일반 유입, VAT 포함 정산 기준) 또는 1%(판매자 마케팅 링크)가 더해지고, 2025-06-02 개편으로 예전 네이버쇼핑 매출연동수수료 2%는 판매수수료로 통합되어 없어졌어요. <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3713" target="_blank" rel="noopener">스마트스토어 고객센터</a></li>
           <li><b>카카오 이모티콘</b> — 판매가에서 App Store · Google Play 수수료 30%를 먼저 떼고, 남은 금액을 카카오와 나눠요. 배분 비율은 공식 공개되지 않아 통상 50:50(판매가의 35%)으로 계산했고, 개인 창작자는 정산금에서 3.3%가 원천징수돼요. 계약서의 실제 비율로 고쳐 주세요.</li>
-          <li><b>네이버 OGQ</b> — 결제금액에서 결제 수수료(연동 전 평균 5%)를 뺀 정산기준액에 공급대가율(General 50% · Pro 60% · Star 70%)을 곱하고, 한국 개인 크리에이터는 3.3% 원천징수해요. AI로 만든 콘텐츠는 정산율이 낮아져요(AI 보조 −10%p · AI 단독 −30%p). <a href="https://www.ogq.me/ko/policy/market" target="_blank" rel="noopener">OGQ 마켓 이용약관</a></li>
+          <li><b>네이버 OGQ</b> — 결제금액에서 결제 수수료(연동 전 평균 5%)를 뺀 정산기준액에 공급대가율(General 50% · Pro 60% · Star 70%)을 곱하고, 한국 개인 크리에이터는 3.3% 원천징수해요. AI로 만든 이모티콘은 정산율이 낮아져요(AI 보조 −10%p · AI 단독 −30%p). <a href="https://www.ogq.me/ko/policy/market" target="_blank" rel="noopener">OGQ 마켓 이용약관</a></li>
           <li><b>릿툰 커미션</b> — 2026-12-01 커미션이 열리지만 플랫폼 수수료율은 공개 자료에서 확인되지 않았어요. 커미션 플랫폼 통상값 10%(더즐 결제금액의 10%)를 넣어 두었으니 실제 계약 조건으로 고쳐 주세요. 개인은 3.3% 원천징수예요.</li>
           <li><b>크라우드픽</b> — 스톡 이미지 · API 판매 모두 판매 금액의 50%가 수수료(2023-10 · 2025-01 인상), 공모전 판매는 0%예요. 출금 신청 금액에서 3.3% 사업소득세를 떼고, 최소 출금 5,000P · 1,000원 단위예요. <a href="https://www.crowdpic.net/guide/uploader_guide" target="_blank" rel="noopener">크라우드픽 작가 가이드</a></li>
           <li><b>세금</b> — 원천징수 3.3%(소득세 3% + 지방소득세 0.3%)는 개인 사업소득 기준이에요. 일반과세의 부가세(판매가의 9.09%)와 간이과세(업종 부가율 15~40% × 10%)는 참고값이니 세무 상담으로 확인해 주세요. 실제 남는 돈은 종합소득세 · 매입세액에 따라 달라져요.</li>
@@ -2839,14 +2839,14 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
         <li><b>할 일</b> — 네모를 누를 때마다 <b>□ → ○ 완료 → △ 일부 → × 못함 → → 미룸</b> 순서로 바뀌어요.</li>
         <li><b>카드</b> — <b>작업·자기개발·일정·여가 시간</b> 열은 카드로 적어요. <b>작업·자기개발·일정</b> 카드는 위줄에서 상태와 분류(플랫폼·카테고리·일정 분류)를 고르고, <b>여가 시간</b> 카드는 상태 없이 분류만 골라요. 제목 아래 <b>상세 내역</b>에 여러 줄로 메모해요. 분류 목록은 카드의 <b>＋ 플랫폼/카테고리/분류 관리</b>나 카테고리 관리에서 직접 추가·이름 바꾸기·삭제할 수 있어요. 카드 위쪽 <b>⋮⋮</b>를 끌면 같은 열 안에서 카드 순서를 위아래로 바꿀 수 있어요(PC는 바로, 터치는 잠깐 꾹 누른 뒤).</li>
         <li><b>주간</b> — 일간에서 칠하고 적은 내용이 그대로 모이고, 주간에서 고쳐도 일간에 바로 반영돼요. 주간 화면 위쪽 형광펜도 그대로 쓸 수 있어요(PC 0.15초 · 터치 0.18초 꾹). 주간 위쪽 <b>할 일</b> 탭은 상태·분류 태그·제목·상세 내역이 붙은 카드로(끌어서 날짜 이동, 같은 날 안에서는 끌어 순서 바꾸기, 맨 아래 <b>작/일/자</b>로 분류 골라 빠른 추가), <b>건강</b> 탭은 식단을 시간·시간대와 내용 카드로, <b>여가시간</b> 탭은 카테고리 배지·제목·상세 내역 카드로 모아 보여 줘요.</li>
-        <li><b>소비일지</b> — 콘텐츠 탭과 같은 모양으로 정리했어요. 맨 위 왼쪽에 <b>소비일지</b>와 전체 건수, 오른쪽에 <b>🏷️ 분류 관리</b>·<b>＋ 추가</b>가 있고, 누르면 <b>＋ 추가</b>가 날짜·구분(지출/수입)·분류·시간·구매내역·금액·상세 내역을 적는 창을 엽니다(수정도 같은 창). 그 아래 <b>총 지출·총 수입·잔액</b> 카드 3칸은 고른 달과 필터에 맞춰 다시 계산되고, <b>분류(전체·수입·지출)</b>와 <b>세부 분류</b>·<b>정렬(최신순·날짜순·높은금액순)</b> 칩으로 걸러 볼 수 있어요. <b>세부 분류</b>는 <b>지출·수입 두 줄</b>로 나뉘어 있고, 각 줄의 <i>전체</i>는 그 구분 전체, 옆 칩들은 그 구분의 분류예요. 본문은 <b>2단</b>이라 왼쪽 <b>상세 내역</b> 카드 옆에 <b>분류별 모아보기</b> 카드가 있고(좁은 화면은 아래로 쌓임), 이 카드가 그 달 전체의 분류별 금액을 <b>색 점 · 분류명 · 금액 · 진행 막대바 · N건 · N%</b>로 모아 보여 줘요(막대와 %는 그 달 지출 합계 기준, 수입은 막대 없이 금액·건수만 아래에). 분류를 누르면 그 분류로 바로 걸러지고(세부 칩을 고르면 지출·수입 구분도 함께 맞춰져요). 왼쪽 카드 맨 위 <b>‹ 2026년 11월 › 이번 달</b>로 달을 옮기고 오른쪽에 <b>N건</b>, 아래에 상세 내역 목록이 <b>날짜 · 카테고리 · 시간 · 내역 · 금액 · 구분</b> 순으로 놓이며 행을 누르면 수정, <b>✎</b>·<b>✕</b>로 수정·삭제, 맨 아래에 합계 줄이 있어요. 일간 소비일지 열과 주간 소비일지 탭은 한 건을 <b>1줄 분류·수입/지출 · 2줄 시간·내역·금액 · 3줄 상세 내역</b> 카드로 보여 줘요. 한 달 지출(−)과 수입(+)을 달력으로 모아 보는 <b>소비일지 달력</b>은 <b>월간</b> 탭의 <b>소비일지</b> 색인에 있어요 — 날짜 숫자 오른쪽 위에 그날 하루 총액(−지출, +수입)이 알약으로 붙고, 칸 안에 그날 내역이 <b>분류 · 내역 · 금액</b>으로 전부 나오며(내역이 많으면 칸이 자동으로 높아짐), 날짜 칸을 누르면 그날 일간으로 넘어가요.</li>
-        <li><b>콘텐츠</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일 · 승인일 · 출시일</b>을 따로 적고(필요한 날짜만 적어도 저장돼요), 목록에는 제안일·승인일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·승인일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 세 날짜·단가·판매 세 줄로 접혀요). 콘텐츠 유형은 <b>이모티콘 · 미니티콘</b> 가운데 고르고(미니티콘은 목록 이름 앞에 작은 이름표가 붙어요), <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 승인일은 <b>승인</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 콘텐츠 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 콘텐츠에 이미 수익이 난 콘텐츠(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 콘텐츠를 바로 열 수 있어요.</li>
+        <li><b>소비일지</b> — 이모티콘 탭과 같은 모양으로 정리했어요. 맨 위 왼쪽에 <b>소비일지</b>와 전체 건수, 오른쪽에 <b>🏷️ 분류 관리</b>·<b>＋ 추가</b>가 있고, 누르면 <b>＋ 추가</b>가 날짜·구분(지출/수입)·분류·시간·구매내역·금액·상세 내역을 적는 창을 엽니다(수정도 같은 창). 그 아래 <b>총 지출·총 수입·잔액</b> 카드 3칸은 고른 달과 필터에 맞춰 다시 계산되고, <b>분류(전체·수입·지출)</b>와 <b>세부 분류</b>·<b>정렬(최신순·날짜순·높은금액순)</b> 칩으로 걸러 볼 수 있어요. <b>세부 분류</b>는 <b>지출·수입 두 줄</b>로 나뉘어 있고, 각 줄의 <i>전체</i>는 그 구분 전체, 옆 칩들은 그 구분의 분류예요. 본문은 <b>2단</b>이라 왼쪽 <b>상세 내역</b> 카드 옆에 <b>분류별 모아보기</b> 카드가 있고(좁은 화면은 아래로 쌓임), 이 카드가 그 달 전체의 분류별 금액을 <b>색 점 · 분류명 · 금액 · 진행 막대바 · N건 · N%</b>로 모아 보여 줘요(막대와 %는 그 달 지출 합계 기준, 수입은 막대 없이 금액·건수만 아래에). 분류를 누르면 그 분류로 바로 걸러지고(세부 칩을 고르면 지출·수입 구분도 함께 맞춰져요). 왼쪽 카드 맨 위 <b>‹ 2026년 11월 › 이번 달</b>로 달을 옮기고 오른쪽에 <b>N건</b>, 아래에 상세 내역 목록이 <b>날짜 · 카테고리 · 시간 · 내역 · 금액 · 구분</b> 순으로 놓이며 행을 누르면 수정, <b>✎</b>·<b>✕</b>로 수정·삭제, 맨 아래에 합계 줄이 있어요. 일간 소비일지 열과 주간 소비일지 탭은 한 건을 <b>1줄 분류·수입/지출 · 2줄 시간·내역·금액 · 3줄 상세 내역</b> 카드로 보여 줘요. 한 달 지출(−)과 수입(+)을 달력으로 모아 보는 <b>소비일지 달력</b>은 <b>월간</b> 탭의 <b>소비일지</b> 색인에 있어요 — 날짜 숫자 오른쪽 위에 그날 하루 총액(−지출, +수입)이 알약으로 붙고, 칸 안에 그날 내역이 <b>분류 · 내역 · 금액</b>으로 전부 나오며(내역이 많으면 칸이 자동으로 높아짐), 날짜 칸을 누르면 그날 일간으로 넘어가요.</li>
+        <li><b>이모티콘</b> — 이모티콘·스티커·속지처럼 만든 것마다 플랫폼과 진행 상태를 붙여 한곳에 모아요. 등록할 때 <b>제안일 · 승인일 · 출시일</b>을 따로 적고(필요한 날짜만 적어도 저장돼요), 목록에는 제안일·승인일·출시일이 각각 나와요. 본문 카드 맨 위의 <b>달력 | 목록</b>으로 보기를 바꿔요(마지막에 고른 보기는 이 기기에 기억돼요). <b>목록</b>은 플랫폼·상태 배지와 이름·메모, 제안일·승인일·출시일, 단가·판매 건수, 누적 수익(이번 달)을 한 줄씩 표로 모아 여러 개를 한눈에 훑기 좋고, 줄 끝의 <b>＋</b>(수익 기록)·<b>▾</b>(수익 내역 펼치기)·<b>✎</b>·<b>✕</b>로 고치고 지워요(좁은 화면은 플랫폼·상태·수익 / 이름·버튼 / 세 날짜·단가·판매 세 줄로 접혀요). 이모티콘 유형은 <b>이모티콘 · 미니티콘</b> 가운데 고르고(미니티콘은 목록 이름 앞에 작은 이름표가 붙어요), <b>달력</b>에서는 월 달력에서 제안일은 <b>제안</b>, 승인일은 <b>승인</b>, 출시일은 <b>출시</b> 배지로 날짜 칸에 따로 모이고, 날짜 칸의 이모티콘 배지를 누르면 수정, 초록 +금액을 누르면 그 수익 내역이 열려요. 목록의 <b>＋</b>(수익 기록)로 판매·정산 내역(날짜·건수·금액·메모)을 여러 건 쌓으면 <b>누적 수익</b>과 <b>총 판매 건수</b>가 바로 다시 계산되고, 위의 <b>총 누적 수익·이번 달 수익</b>과 플랫폼별 수익도 함께 따라가는데, <b>플랫폼별 수익</b>은 판매·출시 중인 이모티콘에 이미 수익이 난 이모티콘(판매중지 등)까지 함께 세요(기획·제작중·심사중처럼 팔지도 않고 수익도 없는 것은 개수에서 뺌). 수익 줄을 누르면 수정, ✕로 삭제됩니다. 플랫폼과 상태 목록은 옆의 <b>🏷️ 분류 관리</b>에서 직접 추가·삭제하고 ⋮⋮로 순서를 바꿔요. <b>단가</b>를 넣어 두면 <b>＋ 수익 기록</b>에서 판매 건수만 넣어도 수익이 <b>단가 × 판매 건수</b>로 자동으로 채워지고(수수료처럼 실제 금액이 다르면 금액만 직접 고쳐요), <b>달력</b>의 <b>빈 날짜 칸</b>을 누르면 그날을 제안일로 새 이모티콘를 바로 열 수 있어요.</li>
         <li><b>정산</b> — 플랫폼 수수료와 세금을 떼고 건당·월에 얼마 남는지 계산해요. 맨 위 카드에서 플랫폼(<b>스마트스토어 · 카카오 이모티콘 · 네이버 OGQ · 릿툰 커미션 · 크라우드픽 · 직접 입력</b>)을 고르고 판매가·원가·배송비(<b>디지털 상품</b>이면 0원)·월 판매량·세금을 적으면, 오른쪽 <b>건당 정산</b>에 수수료와 세금이 한 줄씩 빠지고 <b>실수령·순수익</b>과 비중 막대가 바로 나와요(맨 위 4칸은 월 합계). <b>수수료율</b>은 공개 자료로 확인한 기준값이 들어 있고 % 칸에서 직접 고치면 그 플랫폼에 그대로 저장돼요(<b>수수료 기본값</b> 버튼으로 되돌리기). 아래 <b>목표 역산</b>은 목표 월 순수익을 넣으면 몇 건 팔아야 하는지와 하루 평균·예상 매출을 보여 주고, <b>비교</b>는 <b>＋ 이 조건 담기</b>로 담은 조건을 나란히 보여 줘요(담은 조건은 저장돼 다른 기기와도 이어져요). 맨 아래 <b>수수료 기준과 출처</b>를 펼치면 어느 자료로 잡은 값인지 확인할 수 있어요.</li>
         <li><b>프로젝트</b> — 플랫폼·채널이 어디까지 왔는지 <b>진행표</b> 한 장으로 봐요. 위의 <b>월간 | 연간</b>으로 1~31일과 1~12월을 오가고, 가운데 <b>‹ 2026년 12월 ›</b>로 기간을 옮겨요(연간은 <b>‹ 2026년 ›</b>). 표 왼쪽 항목 열은 <b>상위 항목</b> 아래에 <b>ㄴ 자식 항목</b>이 붙고, 항목 왼쪽 <b>⋮⋮</b>를 끌면 순서가 바뀌고 — 상위 항목은 자식과 한 덩어리로 통째로 옮겨지고, 자식은 다른 상위 항목의 자식 줄에 놓으면 그 아래로 들어가요(자기 자식들 맨 끝으로 옮길 땐 맨 아래 자식 뒤에 놓아요). 이름을 누르면 <b>이름 바꾸기 · ＋ 자식 항목 · 삭제</b>를 할 수 있어요(자식은 <b>위치</b>에서 상위 항목을 바꿔요). 칸을 누르면 그 항목·날짜로 <b>바/마커</b> 창이 열리고, <b>기간 바</b>는 시작~끝을 파스텔로 칠하며(노랑·연두·하늘·핑크·라벤더·살구) 끝에 <b>●</b>를 붙일 수 있고, <b>마커</b>는 하루(한 달)에 이름만 찍어요. 이름은 <b>하다 · 승인 · 오픈</b>처럼 짧게 붙이면 바 안에 그대로 보여요. 칠한 바를 누르면 고치거나 지울 수 있고, 좌우로 밀면 없는 날짜·다음 기간까지 이어져요. 적은 내용은 다른 탭처럼 이 브라우저·클라우드·Drive 백업에 함께 저장돼요.</li>
         <li><b>일간 열</b> — <b>건강</b>은 위에서부터 몸무게 → 오늘의 한 줄 → 식단(시간·시간대·내용, 여러 줄 가능)을 적고, 아래 트래커 한 칸에 물·약·에너지·장건강(안감·정상·딱딱함·설사·혈변 중 하나, 누르면 선택·다시 누르면 해제)·기분(5단계)을 모아 둡니다. <b>작업·자기개발·일정·여가 시간</b>은 분류·상세 내역이 붙은 카드로 적어요(작업·자기개발·일정은 앞의 실행 여부 버튼으로 완료 상태도 남겨요). <b>소비일지</b>는 맨 위에 오늘 지출·오늘 수입과 이번 달 지출·수입 합계를 두고, 그 아래에서 수입/지출을 골라 시간·분류·내용·금액·상세 내역을 적어요. 기분 이모지는 월간 달력에도 표시됩니다.</li>
         <li><b>피드백</b> — <b>작업·자기개발·일정·소비일지·여가 시간</b> 열 맨 아래 칸에 그날의 회고를 적어요. 날짜마다 따로 저장되고, 화면을 넓게 보면 건강 열과 같은 높이까지 채워집니다.</li>
         <li><b>월간</b> — 한 달을 달력 한 장으로 모아 봐요. 위 색인 탭(<b>전체 · 할일 · 자기개발 · 여가 · 소비일지</b>)으로 그 분류만 펼쳐 보거나 <b>소비일지 달력</b>으로 바꿔 보고, 아래 통계도 고른 탭에 맞춰 바뀌어요(<b>소비일지</b>는 이번 달 지출·수입·순합계와 분류별 지출 합계). 날짜를 누르면 그날 일간으로 바로 넘어가고, <b>이달의 목표</b>·<b>한 줄 리뷰</b>는 아래 통계와 함께 자동 저장돼요.</li>
-        <li><b>카테고리 관리</b> — 위쪽 <b>카테고리</b> 버튼에서 형광펜·소비일지 분류·<b>작업 플랫폼</b>·<b>콘텐츠 플랫폼</b>·<b>콘텐츠 상태</b>·<b>일정 분류</b>·<b>자기개발 카테고리</b>·<b>여가 카테고리</b>·<b>식단 시간대</b>·약 종류를 직접 추가하거나 지울 수 있어요. 각 줄 왼쪽 <b>⋮⋮</b>를 위아래로 끌면 순서가 바뀌고(마우스·터치·애플펜슬 모두), 바뀐 순서는 카드의 분류 선택 목록에도 그대로 나와요. 콘텐츠 플랫폼·상태는 <b>콘텐츠</b> 탭의 <b>🏷️ 분류 관리</b> 버튼으로도 바로 열 수 있어요.</li>
+        <li><b>카테고리 관리</b> — 위쪽 <b>카테고리</b> 버튼에서 형광펜·소비일지 분류·<b>작업 플랫폼</b>·<b>이모티콘 플랫폼</b>·<b>이모티콘 상태</b>·<b>일정 분류</b>·<b>자기개발 카테고리</b>·<b>여가 카테고리</b>·<b>식단 시간대</b>·약 종류를 직접 추가하거나 지울 수 있어요. 각 줄 왼쪽 <b>⋮⋮</b>를 위아래로 끌면 순서가 바뀌고(마우스·터치·애플펜슬 모두), 바뀐 순서는 카드의 분류 선택 목록에도 그대로 나와요. 이모티콘 플랫폼·상태는 <b>이모티콘</b> 탭의 <b>🏷️ 분류 관리</b> 버튼으로도 바로 열 수 있어요.</li>
         <li><b>저장</b> — 모든 변경은 이 브라우저에 자동 저장돼요. <b>Google 로그인</b>하면 다른 기기와 자동으로 이어지고, 로그아웃해도 이 기기의 기록은 그대로 남아요. 같은 로그인으로 <b>Google Drive 자동 백업</b>도 함께 켜져서 내 드라이브에 백업 파일이 쌓이고, AI가 그 파일을 읽어 아침 브리핑·일정 정리에 반영할 수 있어요.</li>
       </ul>
       <h4>Google Drive 자동 백업</h4>
@@ -2890,12 +2890,12 @@ html.ptdnd-on,html.ptdnd-on body{-webkit-user-select:none;user-select:none;curso
 
 <div class="dlg" id="contentDlg" hidden>
   <div class="dlg-bg" data-cclose="1"></div>
-  <div class="dlg-card" role="dialog" aria-modal="true" aria-label="콘텐츠 등록·수정" style="width:min(460px,100%)">
-    <div class="dlg-head"><strong id="cDlgTitle">콘텐츠 추가</strong><button class="x" data-cclose="1" aria-label="닫기">✕</button></div>
+  <div class="dlg-card" role="dialog" aria-modal="true" aria-label="이모티콘 등록·수정" style="width:min(460px,100%)">
+    <div class="dlg-head"><strong id="cDlgTitle">이모티콘 추가</strong><button class="x" data-cclose="1" aria-label="닫기">✕</button></div>
     <div class="dlg-body entry-form">
       <label class="f"><span>플랫폼</span><select id="cPlatform" aria-label="플랫폼"></select></label>
-      <label class="f"><span>콘텐츠명</span><input id="cName" maxlength="60" placeholder="예: 파랑햄스터 하다 세트" aria-label="콘텐츠명"></label>
-      <label class="f"><span>콘텐츠 유형</span><select id="cType" aria-label="콘텐츠 유형"><option value="이모티콘">이모티콘</option><option value="미니티콘">미니티콘</option></select></label>
+      <label class="f"><span>이모티콘명</span><input id="cName" maxlength="60" placeholder="예: 파랑햄스터 하다 세트" aria-label="이모티콘명"></label>
+      <label class="f"><span>이모티콘 유형</span><select id="cType" aria-label="이모티콘 유형"><option value="이모티콘">이모티콘</option><option value="미니티콘">미니티콘</option></select></label>
       <label class="f"><span>진행 상태</span><select id="cStatus" aria-label="진행 상태"></select></label>
       <label class="f"><span>제안일</span><input type="date" id="cSubmit" aria-label="제안일"></label>
       <label class="f"><span>승인일</span><input type="date" id="cApprove" aria-label="승인일"></label>
@@ -6088,7 +6088,7 @@ function cMaxN(kind){ return kind==="stat" ? 12 : 16; }
 function cWord(kind){ return kind==="stat" ? "상태" : "플랫폼"; }
 /* 받침 유무에 따른 조사 — 상태(받침 없음)는 는/를/로, 플랫폼(ㅁ)은 은/을/으로 */
 function cJosa(kind, forPlat, forStat){ return kind==="stat" ? forStat : forPlat; }
-function cTitle(kind){ return kind==="stat" ? "콘텐츠 상태" : "콘텐츠 플랫폼"; }
+function cTitle(kind){ return kind==="stat" ? "이모티콘 상태" : "이모티콘 플랫폼"; }
 function syncContentViews(){
   if(view==="contents") renderContents();
   scheduleSave();
@@ -6135,7 +6135,7 @@ function applyContentCatDelete(kind, id, moveTo){
   if(kind==="stat"){ if(cFilter.status===old) cFilter.status="all"; }
   else if(cFilter.platform===old) cFilter.platform="all";
   syncContentViews(); renderCatDlg();
-  toast(moveTo ? ("콘텐츠를 옮기고 "+cWord(kind)+cJosa(kind,"을","를")+" 지웠어요") : (cTitle(kind)+cJosa(kind,"을","를")+" 지웠어요"));
+  toast(moveTo ? ("이모티콘을 옮기고 "+cWord(kind)+cJosa(kind,"을","를")+" 지웠어요") : (cTitle(kind)+cJosa(kind,"을","를")+" 지웠어요"));
 }
 function delContentCat(kind, id){
   var it=cById(kind,id);
@@ -6146,7 +6146,7 @@ function delContentCat(kind, id){
   var others=cListOf(kind).filter(function(x){ return x.id!==id; });
   ask({
     title:cTitle(kind)+" 삭제",
-    msg:"‘"+esc(it.name)+"’ "+cWord(kind)+"인 콘텐츠가 "+n+"개 있어요. 그 콘텐츠를 다른 "+cWord(kind)+cJosa(kind,"으로","로")+" 옮기거나 표시만 지울 수 있어요.",
+    msg:"‘"+esc(it.name)+"’ "+cWord(kind)+"인 이모티콘이 "+n+"개 있어요. 그 이모티콘을 다른 "+cWord(kind)+cJosa(kind,"으로","로")+" 옮기거나 표시만 지울 수 있어요.",
     select: others.map(function(o){ return {value:o.name, label:"‘"+o.name+"’ 쪽으로 옮기기"}; }).concat([{value:"", label:cWord(kind)+" 표시만 지우기"}]),
     ok:"삭제", danger:true
   }).then(function(v){
@@ -6163,9 +6163,9 @@ function cSortDayISO(c){
   return "";
 }
 /* 정렬 칩 — 이름순은 없앴다(제안일 최신 / 제안일 오래된 / 누적 수익) */
-var C_SORTS=[["recent","최신순","제안일이 최근인 콘텐츠부터"],
-             ["date","날짜순","제안일이 오래된 콘텐츠부터"],
-             ["revenue","수익 높은순","누적 수익이 큰 콘텐츠부터"]];
+var C_SORTS=[["recent","최신순","제안일이 최근인 이모티콘부터"],
+             ["date","날짜순","제안일이 오래된 이모티콘부터"],
+             ["revenue","수익 높은순","누적 수익이 큰 이모티콘부터"]];
 
 /* 콘텐츠 하나의 총 판매 건수·누적 수익·이번 달 수익 — 수익 내역이 바뀌면 매번 다시 센다.
    금액은 그 내역에 적힌 값을 그대로 쓰고(정산·수수료가 반영된 금액도 있어서),
@@ -6238,7 +6238,7 @@ function renderContents(){
   if(cntS[""]>0){ sParts.push("상태 없음 <i>"+cntS[""]+"</i>"); sPlain.push("상태 없음 "+cntS[""]); }
   var stLine=$("#cStatLine");
   if(stLine){
-    if(!sParts.length){ stLine.textContent=(nAll?"상태 없음":"콘텐츠를 등록하면 상태별로 모여요"); stLine.removeAttribute("title"); }
+    if(!sParts.length){ stLine.textContent=(nAll?"상태 없음":"이모티콘을 등록하면 상태별로 모여요"); stLine.removeAttribute("title"); }
     else { stLine.innerHTML=sParts.join(" · "); stLine.title=sPlain.join(" · "); }
   }
 
@@ -6255,13 +6255,13 @@ function renderContents(){
   });
   if(byPlat[""]){
     var dn=byPlat[""];
-    ph+='<button class="cp'+(cFilter.platform==="__none"?" on":"")+'" type="button" data-cplat="__none" style="--c:#DAD8D2" title="플랫폼 없이 둔 콘텐츠 — 판매중·수익 발생 '+dn.cnt+'개 · 눌러서 이것들만 보기">'
+    ph+='<button class="cp'+(cFilter.platform==="__none"?" on":"")+'" type="button" data-cplat="__none" style="--c:#DAD8D2" title="플랫폼 없이 둔 이모티콘 — 판매중·수익 발생 '+dn.cnt+'개 · 눌러서 이것들만 보기">'
       +   '<i aria-hidden="true"></i><span>플랫폼 없음</span>'
       +   (dn.rev>0?'<b>'+fmtWon(dn.rev)+'</b>':'<small>'+dn.cnt+'개</small>')
       +   (dn.rev>0?'<small>'+dn.cnt+'개</small>':'')
       + '</button>';
   }
-  $("#cPlatSum").innerHTML = ph || '<span class="none">콘텐츠를 등록하면 플랫폼별 수익이 여기에 모여요.</span>';
+  $("#cPlatSum").innerHTML = ph || '<span class="none">이모티콘을 등록하면 플랫폼별 수익이 여기에 모여요.</span>';
   /* 콘텐츠가 하나도 없을 때는 필터·플랫폼 줄을 감춰 빈 화면을 깔끔하게 */
   var fb=$("#cFiltBox"), pb=$("#cPlatBox");
   if(fb) fb.hidden=(nAll===0);
@@ -6323,7 +6323,7 @@ function renderContents(){
     return cFilter.sort==="date" ? (Number(a.ts)||0)-(Number(b.ts)||0) : (Number(b.ts)||0)-(Number(a.ts)||0);
   });
 
-  $("#cCount").textContent = (rows.length===nAll) ? ("콘텐츠 "+nAll+"개") : (rows.length+"개 / 전체 "+nAll+"개");
+  $("#cCount").textContent = (rows.length===nAll) ? ("이모티콘 "+nAll+"개") : (rows.length+"개 / 전체 "+nAll+"개");
 
   if(cView==="cal"){ renderContentsCalendar(); return; }
 
@@ -6348,8 +6348,8 @@ function renderContentsCalendar(){
   var p=String(curCalMon).split("-").map(Number), y=p[0], m=p[1];
   var lb=$("#ccLabel"); if(lb) lb.textContent=y+"년 "+m+"월";
   if(!contentsArr().length){
-    var sub0=$("#ccSub"); if(sub0) sub0.textContent="이 달 콘텐츠 0개";
-    box.innerHTML='<div class="cont-empty"><b>아직 콘텐츠가 없어요.</b>＋ 콘텐츠 추가로 등록하고 제안일·출시일을 적으면 날짜별로 모여요.<br><button class="btn primary" type="button" data-cadd="1">＋ 첫 콘텐츠 등록</button></div>';
+    var sub0=$("#ccSub"); if(sub0) sub0.textContent="이 달 이모티콘 0개";
+    box.innerHTML='<div class="cont-empty"><b>아직 이모티콘이 없어요.</b>＋ 이모티콘 추가로 등록하고 제안일·출시일을 적으면 날짜별로 모여요.<br><button class="btn primary" type="button" data-cadd="1">＋ 첫 이모티콘 등록</button></div>';
     return;
   }
   var dim=new Date(y,m,0,12).getDate();
@@ -6378,7 +6378,7 @@ function renderContentsCalendar(){
     });
   });
   var sub=$("#ccSub");
-  if(sub) sub.textContent="이 달 콘텐츠 "+dateN+"개 · 수익 "+fmtWon(revM);
+  if(sub) sub.textContent="이 달 이모티콘 "+dateN+"개 · 수익 "+fmtWon(revM);
 
   var html="";
   for(var i=0;i<lead;i++) html+='<div class="mcell out" aria-hidden="true"></div>';
@@ -6396,7 +6396,7 @@ function renderContentsCalendar(){
     var tip=[y+"년 "+m+"월 "+d+"일"];
     if(cs.length) tip.push(cs.map(function(it){ return it.c.name+"("+it.kinds.slice().sort(cKindSort).map(cKindLab).join("·")+")"; }).join(", "));
     if(ss.length) tip.push("수익: "+ss.map(function(x){ return x.c.name+" +"+fmtWon(saleAmount(x.c,x.s)); }).join(", "));
-    var cell='<div class="'+cls+'" data-ccday="'+date+'" role="gridcell" aria-label="'+esc(tip.join(" / ")+' — 빈 곳을 누르면 이 날짜 제안일로 새 콘텐츠')+'" title="'+esc(tip.join(" · ")+' — 빈 곳을 누르면 이 날짜로 새 콘텐츠')+'">';
+    var cell='<div class="'+cls+'" data-ccday="'+date+'" role="gridcell" aria-label="'+esc(tip.join(" / ")+' — 빈 곳을 누르면 이 날짜 제안일로 새 이모티콘')+'" title="'+esc(tip.join(" · ")+' — 빈 곳을 누르면 이 날짜로 새 이모티콘')+'">';
     cell+='<div class="mcell-head"><span class="dn">'+d+'</span>'
         + (ss.length?'<span class="cc-dot" aria-hidden="true" title="이날 수익 '+dayQty[date]+'건"></span>':'')
         + '<i class="cc-add" aria-hidden="true"></i>'
@@ -6457,12 +6457,12 @@ function contentSalesHTML(c){
 }
 function contentsEmptyHTML(nAll){
   return nAll
-    ? '<div class="cont-empty"><b>조건에 맞는 콘텐츠가 없어요.</b>위 필터를 ‘전체’로 돌려 보세요.</div>'
-    : '<div class="cont-empty"><b>아직 콘텐츠가 없어요.</b>이모티콘·스티커·속지처럼 만든 것을 등록하고,<br>판매가 생길 때마다 수익을 기록해 보세요.<br><button class="btn primary" type="button" data-cadd="1">＋ 첫 콘텐츠 등록</button></div>';
+    ? '<div class="cont-empty"><b>조건에 맞는 이모티콘이 없어요.</b>위 필터를 ‘전체’로 돌려 보세요.</div>'
+    : '<div class="cont-empty"><b>아직 이모티콘이 없어요.</b>이모티콘·스티커·속지처럼 만든 것을 등록하고,<br>판매가 생길 때마다 수익을 기록해 보세요.<br><button class="btn primary" type="button" data-cadd="1">＋ 첫 이모티콘 등록</button></div>';
 }
 /* 목록 보기의 표 머리 — 좁은 화면에서는 감추고 행 안의 작은 이름표(.cl-k)가 대신한다 */
 function contentListHeadHTML(){
-  return '<div class="clhead" aria-hidden="true"><span>플랫폼</span><span>상태</span><span>콘텐츠</span><span>제안일</span><span>승인일</span><span>출시일</span><span>단가·판매</span><span>누적 수익</span><span class="h-acts">바로 쓰기</span></div>';
+  return '<div class="clhead" aria-hidden="true"><span>플랫폼</span><span>상태</span><span>이모티콘</span><span>제안일</span><span>승인일</span><span>출시일</span><span>단가·판매</span><span>누적 수익</span><span class="h-acts">바로 쓰기</span></div>';
 }
 /* 목록 보기 한 줄 — 플랫폼·상태 배지 · 이름(+메모) · 제안일 · 출시일 · 단가·판매 건수 · 누적 수익(이번 달) · 바로 쓰는 버튼 */
 function contentRowHTML(c){
@@ -6488,8 +6488,8 @@ function contentRowHTML(c){
     +   '<div class="cl-acts">'
     +     '<button class="cl-btn plus" type="button" data-crevadd="'+id+'" title="수익 기록 추가" aria-label="'+esc(c.name)+' 수익 기록 추가">＋</button>'
     +     '<button class="cl-btn'+(open?" on":"")+'" type="button" data-csales="'+id+'" aria-expanded="'+(open?"true":"false")+'" title="수익 내역 '+salesN+'건 '+(open?"접기":"펼치기")+'">'+(open?"▲":"▾")+'<span class="cnt">'+salesN+'</span></button>'
-    +     '<button class="cl-ico" type="button" data-cedit="'+id+'" title="수정" aria-label="콘텐츠 수정">✎</button>'
-    +     '<button class="cl-ico del" type="button" data-cdel="'+id+'" title="삭제" aria-label="콘텐츠 삭제">✕</button>'
+    +     '<button class="cl-ico" type="button" data-cedit="'+id+'" title="수정" aria-label="이모티콘 수정">✎</button>'
+    +     '<button class="cl-ico del" type="button" data-cdel="'+id+'" title="삭제" aria-label="이모티콘 삭제">✕</button>'
     +   '</div>'
     + '</div>'
     + (open?'<div class="cldetail"><div class="cc-sales">'+contentSalesHTML(c)+'</div></div>':'')
@@ -6546,7 +6546,7 @@ function openContentDlg(id, date){
   var c=id?contentById(id):null;
   fillContentSelects(c?(c.platform||""):null, c?(c.status||""):null);
   editingC=c?c.id:null;
-  $("#cDlgTitle").textContent=c?"콘텐츠 수정":"콘텐츠 추가";
+  $("#cDlgTitle").textContent=c?"이모티콘 수정":"이모티콘 추가";
   $("#cPlatform").value=c?(c.platform||""):(cPlatNames()[0]||"");
   $("#cName").value=c?c.name:"";
   $("#cStatus").value=c?(c.status||""):(cStatNames()[0]||"");
@@ -6567,7 +6567,7 @@ function openContentDlg(id, date){
 function closeContentDlg(){ $("#contentDlg").hidden=true; editingC=null; }
 function saveContent(){
   var name=$("#cName").value.replace(/\s+/g," ").trim();
-  if(!name){ toast("콘텐츠명을 입력해 주세요"); $("#cName").focus(); return; }
+  if(!name){ toast("이모티콘명을 입력해 주세요"); $("#cName").focus(); return; }
   var c=editingC?contentById(editingC):null;
   var pf=$("#cPlatform").value, st=$("#cStatus").value;
   /* 목록에서 지워진 이름이면 예전 값은 그대로 살리고, 새로 적는 콘텐츠는 목록 첫 항목으로 */
@@ -6590,13 +6590,13 @@ function saveContent(){
     c.platform=pf; c.name=name.slice(0,60); c.status=st; c.type=ctype;
     c.submitDate=date; c.approveDate=aprDate; c.releaseDate=relDate; c.date=date||relDate;
     c.price=price; c.url=url; c.memo=memo;
-    toast("콘텐츠를 수정했어요");
+    toast("이모티콘을 수정했어요");
   }else{
     contentsArr().push({id:uid(), platform:pf, name:name.slice(0,60), status:st, type:ctype,
                         submitDate:date, approveDate:aprDate, releaseDate:relDate, date:date||relDate,
                         price:price, url:url, memo:memo, ts:Date.now(), sales:[]});
     cFilter.platform="all"; cFilter.status="all";
-    toast("콘텐츠를 등록했어요");
+    toast("이모티콘을 등록했어요");
   }
   closeContentDlg(); renderContents(); scheduleSave();
 }
@@ -6604,7 +6604,7 @@ function deleteContent(id){
   var c=contentById(id); if(!c) return;
   var n=(c.sales||[]).length;
   ask({
-    title:"콘텐츠 삭제",
+    title:"이모티콘 삭제",
     msg:"<b>"+esc(c.name)+"</b>"+(n?"과 수익 내역 "+n+"건을":"")+" 지울까요? 지운 뒤에도 되돌릴 수 있어요.",
     ok:"삭제", danger:true
   }).then(function(v){
@@ -6616,7 +6616,7 @@ function deleteContent(id){
     if(editingC===id) closeContentDlg();
     delete cOpen[id];
     renderContents(); scheduleSave();
-    toast("콘텐츠를 지웠어요","되돌리기",function(){
+    toast("이모티콘을 지웠어요","되돌리기",function(){
       contentsArr().splice(i,0,removed); renderContents(); scheduleSave();
     });
   });
@@ -6642,7 +6642,7 @@ function updateSaleCalc(){
   } else if(b.price>0){
     el.innerHTML="단가 "+fmtWon(b.price)+" · 판매 건수를 넣으면 수익이 <b>단가 × 건수</b>로 채워져요.";
   } else {
-    el.innerHTML="이 콘텐츠에 단가가 없어서 수익을 직접 적어요 — 콘텐츠 <b>✎ 수정</b>에서 단가를 넣으면 자동으로 계산돼요.";
+    el.innerHTML="이 이모티콘에 단가가 없어서 수익을 직접 적어요 — 이모티콘 <b>✎ 수정</b>에서 단가를 넣으면 자동으로 계산돼요.";
   }
 }
 /* 판매 건수를 고치면, 금액을 손대지 않았을 때만 자동 값이 따라간다 */
@@ -7010,22 +7010,22 @@ function renderCatDlg(){
     +   '</div>'
     + '</div>'
     + '<div class="csec" data-cx="plat">'
-    +   '<div class="hd"><b>콘텐츠 플랫폼</b><span>'+cPlatList().length+'개</span></div>'
-    +   '<p class="hint">‘콘텐츠’ 탭에서 이모티콘·스티커·속지를 어디에 올렸는지 고르는 목록이에요. ⋮⋮로 순서를 바꾸면 필터·목록·달력이 그 순서를 따르고, 색을 바꾸면 플랫폼 배지 색이 함께 바뀌어요. 지울 때는 콘텐츠를 다른 플랫폼으로 옮길 수 있어요.</p>'
+    +   '<div class="hd"><b>이모티콘 플랫폼</b><span>'+cPlatList().length+'개</span></div>'
+    +   '<p class="hint">‘이모티콘’ 탭에서 이모티콘·스티커·속지를 어디에 올렸는지 고르는 목록이에요. ⋮⋮로 순서를 바꾸면 필터·목록·달력이 그 순서를 따르고, 색을 바꾸면 플랫폼 배지 색이 함께 바뀌어요. 지울 때는 이모티콘을 다른 플랫폼으로 옮길 수 있어요.</p>'
     +   cxRows("plat")
     +   '<div class="cadd">'
-    +     '<input type="color" id="cxpColor" value="'+CAT_PALETTE[(cPlatList().length+5)%CAT_PALETTE.length]+'" aria-label="새 콘텐츠 플랫폼 색">'
-    +     '<input type="text" id="cxpName" maxlength="14" placeholder="새 플랫폼 이름 (예: 릿툰)" aria-label="새 콘텐츠 플랫폼 이름">'
+    +     '<input type="color" id="cxpColor" value="'+CAT_PALETTE[(cPlatList().length+5)%CAT_PALETTE.length]+'" aria-label="새 이모티콘 플랫폼 색">'
+    +     '<input type="text" id="cxpName" maxlength="14" placeholder="새 플랫폼 이름 (예: 릿툰)" aria-label="새 이모티콘 플랫폼 이름">'
     +     '<button class="btn primary" id="cxpAdd">추가</button>'
     +   '</div>'
     + '</div>'
     + '<div class="csec" data-cx="stat">'
-    +   '<div class="hd"><b>콘텐츠 상태</b><span>'+cStatList().length+'개</span></div>'
-    +   '<p class="hint">콘텐츠가 지금 어느 단계인지 고르는 목록이에요. ⋮⋮ 순서가 필터 칩·목록 배지 순서가 되고, 제안일·출시일은 상태와 상관없이 목록·달력에 각각 나와요. 지울 때는 콘텐츠를 다른 상태로 옮길 수 있어요.</p>'
+    +   '<div class="hd"><b>이모티콘 상태</b><span>'+cStatList().length+'개</span></div>'
+    +   '<p class="hint">이모티콘이 지금 어느 단계인지 고르는 목록이에요. ⋮⋮ 순서가 필터 칩·목록 배지 순서가 되고, 제안일·출시일은 상태와 상관없이 목록·달력에 각각 나와요. 지울 때는 이모티콘을 다른 상태로 옮길 수 있어요.</p>'
     +   cxRows("stat")
     +   '<div class="cadd">'
-    +     '<input type="color" id="cxsColor" value="'+CAT_PALETTE[(cStatList().length+1)%CAT_PALETTE.length]+'" aria-label="새 콘텐츠 상태 색">'
-    +     '<input type="text" id="cxsName" maxlength="10" placeholder="새 상태 이름 (예: 수정중)" aria-label="새 콘텐츠 상태 이름">'
+    +     '<input type="color" id="cxsColor" value="'+CAT_PALETTE[(cStatList().length+1)%CAT_PALETTE.length]+'" aria-label="새 이모티콘 상태 색">'
+    +     '<input type="text" id="cxsName" maxlength="10" placeholder="새 상태 이름 (예: 수정중)" aria-label="새 이모티콘 상태 이름">'
     +     '<button class="btn primary" id="cxsAdd">추가</button>'
     +   '</div>'
     + '</div>'
@@ -7629,7 +7629,7 @@ function calcPaint(){
   if(m.P>0 && m.profit<=0) notes.push({t:"이 조건이면 팔수록 손해예요 — 판매가를 올리거나 원가·수수료를 다시 확인해 보세요.", warn:1});
   if(c.plat==="littoon") notes.push({t:"릿툰 커미션 수수료율은 아직 공개 자료로 확인되지 않았어요. 커미션 플랫폼 통상 10%를 넣어 두었으니 12/01 오픈 뒤 계약 조건의 실제 요율로 고쳐 주세요.", warn:1});
   if(c.plat==="kakao") notes.push({t:"카카오와 작가의 수익 배분율은 비공개예요. 앱마켓 30%를 뺀 금액을 50:50으로 나누는 통상값으로 계산하니 계약서의 실제 비율로 고쳐 주세요.", warn:1});
-  if(c.plat==="ogq") notes.push({t:"AI로 만든 콘텐츠는 정산율이 더 낮아요(AI 보조 −10%p · AI 단독 −30%p). 직접 그린 콘텐츠 기준으로 계산했어요.", warn:0});
+  if(c.plat==="ogq") notes.push({t:"AI로 만든 이모티콘은 정산율이 더 낮아요(AI 보조 −10%p · AI 단독 −30%p). 직접 그린 이모티콘 기준으로 계산했어요.", warn:0});
   if(c.plat==="smartstore" && m.ship>0) notes.push({t:"스마트스토어 Npay 수수료는 실제로 구매자가 낸 배송비에도 붙어요. 여기서는 내가 내는 배송·포장비만 원가로 뺐어요.", warn:0});
   var note=$("#calcNote");
   if(note) note.innerHTML=notes.map(function(n){ return '<p'+(n.warn?'':' class="info"')+'>'+esc(n.t)+'</p>'; }).join("");
@@ -8160,8 +8160,8 @@ function cdndLabel(group){
   if(group==="pal") return "형광펜";
   if(group==="lc") return "소비일지 분류";
   if(group==="plat") return "작업 플랫폼";
-  if(group==="cplat") return "콘텐츠 플랫폼";
-  if(group==="cstat") return "콘텐츠 상태";
+  if(group==="cplat") return "이모티콘 플랫폼";
+  if(group==="cstat") return "이모티콘 상태";
   if(group==="med") return "약 종류";
   if(group==="meal") return "식단 시간대";
   if(group.indexOf("task:")===0) return kindMeta(group.slice(5)).title;
